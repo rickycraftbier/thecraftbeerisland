@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Isla de la Cerveza Artesanal · Mapa de cervecerías y taprooms de Puerto Rico</title>
+<link rel="canonical" href="https://thecraftbeerisland.com/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0f4c5c">
+<meta name="description" content="Mapa interactivo de cerveza artesanal en Puerto Rico: 24 taprooms y cervecerías, rutas cerveceras, agenda de eventos y pasaporte cervecero. Craft beer map of Puerto Rico by RickyCraftBier.">
+<meta property="og:title" content="La Isla de la Cerveza Artesanal · The Craft Beer Island Explorer">
+<meta property="og:description" content="24 taprooms de Puerto Rico en un mapa: rutas, agenda de la semana y pasaporte cervecero.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thecraftbeerisland.com/">
+<meta property="og:image" content="https://thecraftbeerisland.com/og.jpg">
+<meta property="og:locale" content="es_PR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"The Craft Beer Island Explorer","alternateName":"La Isla de la Cerveza Artesanal","url":"https://thecraftbeerisland.com/","inLanguage":["es","en"],"description":"Mapa interactivo de taprooms y cervecerías artesanales de Puerto Rico, con rutas, agenda de eventos y pasaporte cervecero.","author":{"@type":"Person","name":"William Ricky Quintana","alternateName":"RickyCraftBier","sameAs":["https://www.instagram.com/rickycraftbier/"]}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4c5c'/%3E%3Cpath d='M10 11h10v13a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2z' fill='%23f2b134'/%3E%3Ccircle cx='12' cy='9' r='3' fill='%23fff'/%3E%3Ccircle cx='16' cy='8' r='3.5' fill='%23fff'/%3E%3Ccircle cx='19' cy='9.5' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday guide with an influencer's warmth: a tool first, a brand second
+   IDEA the printed island beer-trail map you'd find folded at a taproom bar, numbered pins + key
+   PICTURE large drawn map of Puerto Rico with numbered gold pins that zooms to each region
+   COLOUR Ricky's own brand: petrol blue field, beer gold pins, flag red only for "nuevo"
+   TYPE Zilla Slab (beer-label slab) + Public Sans
+   LAYOUT laptop: title band, then sticky map left / filters + numbered list right; phone: title, map, chips, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1b20);--ink:light-dark(#10262c,#e6f0f1);--soft:light-dark(#4a6168,#9fb6bb);--band:light-dark(#0f4c5c,#0d3540);--gold:#f2b134;--goldink:light-dark(#8a5a00,#f2b134);--red:#d62839;--card:light-dark(#f4f8f8,#10282e);--line:light-dark(#d6e2e4,#21414a);--land:light-dark(#e9f1ee,#16343b);--sea:light-dark(#0f4c5c,#0d3540)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--hh,64px) + 12px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(36px,5vw,72px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Public Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1d1300}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lede{color:var(--soft);max-width:62ch;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--band);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px "Zilla Slab",serif;line-height:1.1}
+.brand small{display:block;font:500 13px "Public Sans",sans-serif;opacity:.8}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:#fff;opacity:.88}
+.nav a:hover{background:rgba(255,255,255,.1);opacity:1}
+.top .btn.gold{min-height:40px}
+.lang{display:inline-flex;border:1.5px solid #3d7f8f;border-radius:999px;padding:2px}
+.lang button{min-height:36px;min-width:44px;border:0;border-radius:999px;background:transparent;color:#fff;font:700 14px "Public Sans";cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0f4c5c}
+.navw{position:relative;display:flex;min-width:0;margin-left:auto}
+.navw .nav{margin-left:0}
+.navmore{display:none;position:absolute;right:0;top:0;bottom:0;width:56px;border:0;padding:0 6px 4px 20px;background:linear-gradient(90deg,transparent,var(--band) 55%);color:#fff;font:700 32px/1 "Public Sans",sans-serif;text-align:right;cursor:pointer}
+.navw.more .navmore{display:block}
+@media(max-width:860px){.navw{order:3;width:100%;margin:0 -8px 6px}.nav{width:100%}.lang{margin-left:auto}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#mapa">
+      <svg width="38" height="38" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2b134"/><path d="M10 12h10v12a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2z" fill="#0f4c5c"/><path d="M20 15h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2" fill="none" stroke="#0f4c5c" stroke-width="2"/><circle cx="12" cy="10" r="3" fill="#fff"/><circle cx="16" cy="9" r="3.5" fill="#fff"/><circle cx="19.5" cy="10.5" r="2.5" fill="#fff"/></svg>
+      <span>La Isla de la Cerveza Artesanal<small data-i="by">The Craft Beer Island Explorer</small></span>
+    </a>
+    <div class="navw"><nav class="nav" aria-label="Secciones">
+      <a href="#mapa" data-i="nMap">Mapa</a><a href="#agenda" data-i="nAg">Esta semana</a><a href="#rutas" data-i="nRt">Rutas</a><a href="#pasaporte" data-i="nPp">Pasaporte</a><a href="#escena" data-i="nSc">La escena</a><a href="#eco" data-i="nEco">Ecosistema</a><a href="#ricky" data-i="nAb">Sobre Ricky</a>
+    </nav><button class="navmore" type="button" tabindex="-1" aria-label="Más secciones / More sections">›</button></div>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <a class="btn gold" href="https://www.instagram.com/rickycraftbier/" data-i="follow">Seguir en Instagram</a>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--band);color:#fff;padding:28px 0 0}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero .lede{color:#cfe2e6}
+.herohead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.stats{display:flex;gap:28px}
+.stats div{font:500 14px "Public Sans";color:#cfe2e6}
+.stats b{display:block;font:700 34px/1 "Zilla Slab",serif;color:var(--gold)}
+.explore{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:24px}
+.mapbox{position:sticky;top:calc(var(--hh,64px) + 12px);background:var(--sea);border-radius:18px 18px 0 0;padding:10px 10px 14px}
+.map{display:block;width:100%;aspect-ratio:1000/330;touch-action:manipulation}
+.map .land{fill:var(--land);stroke:#7fb3bf;stroke-width:1.2}
+.map .rl{font:600 15px "Public Sans";fill:#6b8d95;letter-spacing:.02em}
+.map .pin{cursor:pointer}
+.map .pin circle{fill:var(--gold);stroke:#0f4c5c}
+.map .pin.new circle{fill:var(--red);stroke:#fff}
+.map .pin.dim{opacity:.18;pointer-events:none}
+.map .pin.on circle{fill:#fff;stroke:var(--red)}
+.map .pin text{font-family:"Public Sans";font-weight:700;fill:#0f2a30;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.map .pin.new text{fill:#fff}
+.map .tip{font-family:"Public Sans";font-weight:700;fill:#fff;paint-order:stroke;stroke:#0f4c5c;pointer-events:none}
+.zoom{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.zoom button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #3d7f8f;background:transparent;color:#fff;font:600 14px "Public Sans";cursor:pointer}
+.zoom button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1d1300}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#cfe2e6;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--gold);vertical-align:-1px;margin-right:6px}
+.legend i.n{background:var(--red)}
+.gmap{margin-top:12px;min-height:40px;font-size:14px}
+@media(max-width:900px){.explore{grid-template-columns:minmax(0,1fr)}.mapbox{position:relative;top:0}}
+</style>
+<section class="hero" id="mapa">
+  <div class="wrap">
+    <div class="herohead">
+      <div>
+        <h1 data-i="h1">Dónde tomar cerveza artesanal en Puerto Rico</h1>
+        <p class="lede" data-i="lede">El explorador interactivo de la cerveza artesanal de Puerto Rico: toca un pin o una región, traza tu ruta y sella tu pasaporte.</p>
+      </div>
+      <div class="stats"><div><b id="sT">24</b><span data-i="stT">taprooms</span></div><div><b id="sP">15</b><span data-i="stP">pueblos</span></div><div><b id="sE">0</b><span data-i="stE">eventos esta semana</span></div></div>
+    </div>
+  </div>
+  <div class="wrap explore">
+    <div class="mapbox">
+      <svg class="map" id="map" viewBox="0 40 1000 330" role="img" aria-label="Puerto Rico">
+        <path id="prland" class="land" d="M920.1,254.5L915.1,250.4L908.4,252L900,255.3L863.2,264.4L856.5,267.7L846.5,264.4L831.4,266L818.1,264.4L811.4,250.4L818.1,250.4L821.4,250.4L829.8,249.5L839.8,246.2L848.2,241.3L854.9,235.5L858.2,233L895,227.2L901.7,228.1L918.4,233.8L941.9,234.7L948.6,237.1L953.6,242.9L948.6,244.6L936.9,243.7L933.5,245.4L925.1,251.2L921.8,254.5ZM951.9,173.5L945.2,163.6L925.1,145.4L925.1,143.8L936.9,143.8L950.2,146.2L961.9,152L967,160.3L965.3,160.3L960.3,160.3L963.6,163.6L958.6,163.6L955.3,162.8L951.9,160.3L951.9,157L948.6,157L951.9,165.3L953.6,168.6ZM787.9,173.5L786.3,179.3L789.6,183.4L794.6,185.1L799.7,181.8L799.7,185.9L799.7,190.1L806.3,197.5L801.3,200.8L799.7,204.9L796.3,204.9L791.3,198.3L786.3,198.3L784.6,203.3L789.6,209.9L784.6,213.2L779.6,212.4L771.2,208.2L762.8,210.7L754.5,214.8L746.1,217.3L737.7,220.6L729.4,228.9L714.3,254.5L712.6,267.7L706,275.9L704.3,277.6L692.6,279.2L690.9,282.6L694.2,297.4L685.9,305.7L669.1,316.4L644,324.6L634,324.6L624,322.2L613.9,321.3L608.9,322.2L593.9,327.9L590.5,327.9L577.1,327.9L567.1,330.4L540.3,344.4L535.3,345.3L530.3,345.3L525.3,345.3L521.9,347.7L518.6,344.4L518.6,343.6L518.6,341.1L523.6,339.5L525.3,337L521.9,334.5L518.6,331.2L508.5,339.5L503.5,341.1L496.8,339.5L485.1,337.8L480.1,337L478.4,333.7L476.7,330.4L473.4,327.9L468.4,324.6L463.3,323.8L456.7,323.8L444.9,327.1L431.6,336.2L423.2,334.5L413.2,327.9L406.5,318.9L398.1,313.9L389.7,315.6L383,316.4L378,318.9L371.3,320.5L356.3,321.3L351.2,323.8L346.2,327.1L341.2,327.9L332.8,323.8L329.5,326.3L326.1,327.9L324.5,322.2L316.1,321.3L296,323.8L292.7,323L279.3,318L260.9,318L260.9,311.4L255.9,309L250.9,310.6L244.2,313.9L244.2,318L250.9,318L245.8,325.5L235.8,330.4L225.8,332.9L215.7,334.5L200.7,334.5L194,335.4L188.9,334.5L187.3,334.5L185.6,337L183.9,340.3L183.9,344.4L175.6,343.6L168.9,338.7L158.8,327.9L148.8,327.1L138.8,325.5L127,325.5L120.3,323.8L113.7,328.8L107,332.9L98.6,334.5L93.6,333.7L78.5,332.1L66.8,327.1L61.8,330.4L65.1,342L60.1,342L53.4,331.2L51.8,326.3L51.8,313.1L63.5,308.1L66.8,305.7L70.2,304.8L73.5,303.2L75.2,299.1L73.5,296.6L68.5,294.1L63.5,295.8L56.8,292.5L56.8,283.4L60.1,279.2L65.1,275.9L63.5,271L61.8,262.7L66.8,257.8L66.8,242.1L70.2,223.9L73.5,219.8L78.5,216.5L80.2,210.7L78.5,205.8L71.8,200L65.1,176.8L60.1,167.7L50.1,165.3L41.7,163.6L33.3,148.7L30,142.1L25,133L26.7,129.7L40,125.6L50.1,121.4L58.4,117.3L65.1,113.2L76.8,104.1L78.5,93.3L73.5,85L71.8,72.6L80.2,61L103.6,54.4L128.7,55.3L145.4,62.7L194,72.6L242.5,66L249.2,66.8L267.6,73.5L274.3,73.5L292.7,69.3L317.8,66.8L331.2,68.5L342.9,73.5L351.2,71.8L379.7,71.8L399.8,77.6L438.2,69.3L475.1,80.9L496.8,74.3L520.2,82.6L525.3,78.4L531.9,79.3L535.3,83.4L537,86.7L540.3,88.4L545.3,85.9L548.7,80.9L553.7,82.6L552,88.4L562.1,93.3L562.1,98.3L565.4,104.1L572.1,104.9L588.8,99.9L588.8,96.6L580.5,95.8L572.1,90.8L565.4,84.2L560.4,78.4L590.5,88.4L597.2,90L603.9,91.7L610.6,93.3L617.3,90L620.6,83.4L632.3,85.9L652.4,91.7L660.8,86.7L665.8,88.4L672.5,92.5L685.9,95.8L694.2,100.8L702.6,109L707.6,106.6L712.6,102.4L714.3,103.2L714.3,105.7L712.6,108.2L711,112.3L714.3,111.5L719.3,109L722.7,107.4L729.4,119L737.7,123.1L744.4,119L756.2,128.9L772.9,130.5L781.2,124.7L784.6,121.4L787.9,119L793,119.8L793,123.1L787.9,147.1L786.3,167.7Z"/>
+        <g id="rlabels"></g>
+        <g id="pins"></g><g id="tipg"></g>
+      </svg>
+      <div class="zoom" id="zoom" role="group"></div>
+      <div class="legend"><span><i></i>Taproom</span><span><i class="n"></i><span data-i="lgNew">Abrió hace poco</span></span><span data-i="lgNum">El número coincide con la lista</span></div>
+      <a class="btn gold gmap" href="https://www.google.com/maps/d/viewer?mid=1gLOvmh0yLAAZJrtp-0hItGY72MlGpWI" target="_blank" rel="noopener" data-i="gmap">Abrir el mapa en Google Maps</a>
+    </div>
+
+<style>
+.panel{color:var(--ink);background:var(--bg);border-radius:18px;padding:18px;margin-bottom:28px}
+.search{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:16px "Public Sans";background:var(--bg);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "Public Sans";cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.count{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft);margin:4px 0 10px}
+.count button{background:none;border:0;color:var(--soft);text-decoration:underline;font:14px "Public Sans";cursor:pointer;min-height:36px}
+.list{display:grid;gap:10px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);scroll-margin-top:calc(var(--hh,64px) + 16px)}
+.card.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.num{grid-row:span 3;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1d1300;display:grid;place-items:center;font:700 15px "Public Sans";cursor:pointer;border:0}
+.card.new .num{background:var(--red);color:#fff}
+.card h3{font-size:21px}
+.meta{font-size:14px;color:var(--soft)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.tag{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--goldink)}
+.tag.n{background:var(--red);color:#fff}
+.acts{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.acts .btn{min-height:40px;font-size:14px;padding:0 13px}
+.stamp[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pnote{grid-column:2;margin:6px 0 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--red) 10%,transparent);border:1px solid color-mix(in srgb,var(--red) 35%,transparent);font-size:14px;font-weight:600}
+.empty{padding:24px;text-align:center;color:var(--soft);border:1.5px dashed var(--line);border-radius:14px}
+.note{font-size:13.5px;color:var(--soft);margin:14px 0 0}
+</style>
+    <div class="panel">
+      <label for="q" class="meta" data-i="qL">Busca por nombre o pueblo</label>
+      <input id="q" class="search" type="search" placeholder="Ej. Boxlab, Ponce, Rincón" autocomplete="off">
+      <div class="chips" role="group">
+        <button class="chip" id="fFood" aria-pressed="false" data-i="fFood">Sirven comida</button>
+        <button class="chip" id="fBrew" aria-pressed="false" data-i="fBrew">Hacen la cerveza ahí mismo</button>
+        <button class="chip" id="fTodo" aria-pressed="false" data-i="fTodo">Me faltan en el pasaporte</button>
+        <button class="chip" id="fAz" aria-pressed="false" data-i="fAz">Ordenar A–Z</button>
+      </div>
+      <div class="count"><span id="cnt"></span><button id="reset" type="button" data-i="reset">Quitar filtros</button></div>
+      <div class="list" id="list"></div>
+      <p class="note" data-i="hours">Horarios cambian: confirma en las redes de cada lugar antes de ir. ¿Ves un dato malo? Avísanos por Instagram.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.ev{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 16px;padding:16px 0;border-top:1.5px solid var(--line)}
+.d{grid-row:span 3;text-align:center;font:700 34px/1 "Zilla Slab",serif;color:var(--ink)}
+.d small{display:block;font:600 13px "Public Sans";color:var(--goldink);text-transform:capitalize;margin-bottom:4px}
+.ev h3{font-size:20px}
+.ev p{margin:2px 0 0;font-size:15px}
+.ev a{font-size:14px;font-weight:600}
+.kicker{font:600 15px "Public Sans";color:var(--goldink);margin:0}
+.agh{font-size:22px;margin:28px 0 4px}
+.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px;margin-top:10px}
+.series div{padding:10px 12px;border-radius:10px;background:var(--card);font-size:14px}
+.series b{display:block;font-size:15px}
+@media(max-width:800px){.ag{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="agenda">
+  <div class="wrap">
+    <h2 data-i="agH">Esta semana en la escena</h2>
+    <p class="lede" data-i="agL">Lanzamientos, festivales y música en taprooms y bares de cerveza local. Horas de Puerto Rico; cada evento enlaza a su anuncio.</p>
+    <div class="ag">
+      <div><h3 class="agh" data-i="agNow">Esta semana</h3><div id="agNow"></div></div>
+      <div><h3 class="agh" data-i="agNext">Próximas semanas</h3><div id="agNext"></div></div>
+    </div>
+    <h3 class="agh" data-i="runH">Puerto Rico Brewery Running Series · temporada 4</h3>
+    <p class="meta" data-i="runL">Carreras que terminan en una cervecería. Fechas sujetas a cambios.</p>
+    <div class="series" id="series"></div>
+  </div>
+</section>
+
+<style>
+.routes{background:var(--card)}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.route{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.route h3{font-size:24px}
+.route .meta{margin:4px 0 14px}
+.stops{list-style:none;margin:0 0 16px;padding:0;position:relative}
+.stops::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--gold)}
+.stops li{position:relative;padding:6px 0 6px 40px;font-weight:600}
+.stops li::before{content:attr(data-n);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);display:grid;place-items:center;font-size:13px}
+.stops small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.route .btn{margin-top:auto;align-self:flex-start}
+.plan{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,24px);margin-top:24px}
+.plan h3{font-size:26px}
+.pl-row{margin-top:16px}
+.pl-lab{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.plan .chips{margin:0}
+.pl-from{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pl-from select{width:auto;flex:1 1 14em}
+.pl-from .btn[hidden]{display:none}
+.pl-from .note{flex-basis:100%;margin:2px 0 0}
+#plOut{margin-top:20px}
+.pl-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pl-add{margin:4px 0 16px}
+.plx{border:0;background:none;color:var(--red);font:700 15px "Public Sans",sans-serif;cursor:pointer;min-height:30px;padding:0 6px}
+.shr{margin-top:12px;display:grid;gap:8px}
+.shg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.shg .btn{justify-content:center;margin:0;align-self:stretch}
+.shr[hidden]{display:none}
+.shr p{margin:0}
+.pl-sum{font-size:14.5px;color:var(--soft);margin:0 0 14px}
+.safe{margin-top:22px;padding:14px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:15px}
+@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band routes" id="rutas">
+  <div class="wrap">
+    <h2 data-i="rtH">Rutas listas para salir</h2>
+    <p class="lede" data-i="rtL">Arma tu propia ruta de 2 a 8 paradas en la zona que quieras, o sigue una de las rutas recomendadas. El botón abre Google Maps con todas las paradas en orden desde donde estés.</p>
+    <div class="plan" id="plan">
+      <h3 data-i="plH">Arma tu ruta</h3>
+      <p class="meta" data-i="plL">Escoge el pueblo donde estás y te armamos el recorrido con los taprooms más cercanos, en orden. Si quieres, limita la ruta a una zona.</p>
+      <div class="pl-row"><span class="pl-lab" data-i="plZ">Zona</span><div class="chips" id="plZone" role="group"></div></div>
+      <div class="pl-row"><span class="pl-lab" data-i="plFrom">📍 Cerca de mí: ¿en qué pueblo estás?</span><div class="pl-from"><button class="btn" id="plGeo" type="button" data-i="plGeo">📍 Usar mi ubicación</button><select id="plTown" class="search"></select><p class="note" id="plMsg" aria-live="polite"></p></div></div>
+      <div class="pl-row"><span class="pl-lab" data-i="plN">Paradas</span><div class="chips" id="plN" role="group"></div></div>
+      <div class="pl-row"><div class="chips"><button class="chip" id="plFood" type="button" aria-pressed="false" data-i="fFood">Sirven comida</button><button class="chip" id="plTodo" type="button" aria-pressed="false" data-i="fTodo">Me faltan en el pasaporte</button></div></div>
+      <div id="plOut" aria-live="polite"></div>
+    </div>
+    <h3 class="agh" data-i="rtReady">O sigue una de las rutas recomendadas</h3>
+    <div class="rgrid" id="routes"></div>
+    <p class="safe" data-i="safe">Antes de salir: designa un conductor o usa el Tren Urbano. La ruta del tren no necesita carro; desde cada estación solo caminas.</p>
+  </div>
+</section>
+
+<style>
+.pp{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:24px}
+.ring{position:relative;width:100%;max-width:280px;aspect-ratio:1}
+.ring svg{width:100%;height:100%}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font:700 64px/1 "Zilla Slab",serif}
+.ring span{color:var(--soft);font-size:15px}
+.badge{margin-top:14px;font-weight:600}
+.regions{display:grid;gap:18px}
+.region h3{font-size:20px;margin-bottom:8px}
+.stampgrid{display:flex;flex-wrap:wrap;gap:8px}
+.st{min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:1.5px dashed var(--line);background:var(--bg);color:var(--ink);font:600 14px "Public Sans";display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.st i{width:28px;height:28px;border-radius:50%;border:2px dashed var(--soft);display:grid;place-items:center;font-style:normal;font-size:12px}
+.st.v{border-style:solid;border-color:var(--red)}
+.st.v i{background:var(--red);border:0;color:#fff}
+.st.s i{border-color:var(--red);color:var(--red)}
+.certs{margin-top:40px}
+.certs h3{font-size:26px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
+.cert{border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--card);border:1.5px dashed var(--line);color:var(--ink)}
+.cert.on{border:0;background:#0f4c5c;color:#fff;box-shadow:0 10px 24px rgba(15,76,92,.22)}
+.cert.on.gold{background:var(--gold);color:#1d1300}
+.cert.on.red{background:#b8323f}
+.cert small{font-size:13px;font-weight:600;opacity:.85}
+.cert b{font:700 22px/1.1 "Zilla Slab",serif}
+.dots{display:flex;flex-wrap:wrap;gap:5px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;opacity:.45}
+.dots i.f{background:currentColor;opacity:1}
+.cert .perk{font-size:13.5px}
+.wal{min-height:40px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 14px "Public Sans";padding:0 14px;cursor:not-allowed}
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(6,25,30,.55);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dbox{width:min(420px,100%);background:var(--bg);color:var(--ink);border-radius:18px;padding:22px;display:grid;gap:12px}
+.dbox h3{font-size:24px}
+.code{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:700 22px "Public Sans";letter-spacing:.2em;text-transform:uppercase;background:var(--bg);color:var(--ink)}
+.dmsg{font-size:14px;min-height:20px}
+.dacts{display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#10262c;color:#fff;border-radius:16px;padding:14px 18px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:min(92vw,460px);text-align:center}
+.toast[hidden]{display:none}
+.toast b{color:var(--gold)}
+.pts{display:inline-flex;align-items:baseline;gap:6px;margin-top:10px;padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--gold) 25%,transparent);color:var(--goldink);font-weight:700}
+.pts b{font:700 26px/1 "Zilla Slab",serif}
+.linkb{background:none;border:0;color:var(--soft);text-decoration:underline;font:14px "Public Sans";cursor:pointer;min-height:40px;padding:0;text-align:left}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.bk{margin-top:18px;padding:16px;border:1.5px dashed var(--line);border-radius:14px;display:grid;gap:8px}
+.bk p{margin:0}
+.bkrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bkcode{font:700 24px "Public Sans",sans-serif;letter-spacing:.12em;margin-right:4px}
+.bkrow .search{flex:1 1 8em;text-transform:uppercase;letter-spacing:.1em}
+.seal{position:fixed;inset:0;z-index:55;background:rgba(6,25,30,.7);display:grid;place-items:center;padding:16px;overflow:auto}
+.seal[hidden]{display:none}
+.sbox{width:min(440px,100%);background:var(--bg);color:var(--ink);border-radius:20px;padding:20px;display:grid;gap:12px;text-align:center}
+.sbox h3{font-size:26px}
+.sbox img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain;border-radius:12px}
+.sbox .search{text-align:center}
+.sacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+@keyframes pop{0%{transform:scale(.6) rotate(-8deg);opacity:0}70%{transform:scale(1.05) rotate(2deg);opacity:1}100%{transform:none}}
+.sbox img.pop{animation:pop .6s ease-out}
+.cert .dl{min-height:40px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 14px "Public Sans";padding:0 14px;cursor:pointer}
+@media(max-width:760px){.pp{grid-template-columns:minmax(0,1fr)}.ring{max-width:220px}}
+</style>
+<section class="band" id="pasaporte">
+  <div class="wrap">
+    <h2 data-i="ppH">Mi pasaporte cervecero</h2>
+    <p class="lede" data-i="ppL">Cuando visites un taproom, toca «¡Ya lo visité!» para ganar tu sello y 10 puntos. Completa una región o una de las rutas recomendadas y ganas un sello especial y 50 puntos más; completa toda la isla y te conviertes en Embajador. Se guarda en este teléfono.</p>
+    <div class="pp">
+      <div>
+        <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--red)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="0 400"/></svg><div><b id="ppN">0</b><span id="ppOf"></span></div></div>
+        <div class="pts"><b id="ptsN">0</b><span data-i="ptsL">puntos</span></div>
+        <p class="badge" id="badge"></p>
+        <div class="share"><button class="btn gold" id="copy" type="button" data-i="copy">Copiar mi logro</button><button class="btn" id="clear" type="button" data-i="clear">Borrar sellos</button></div>
+        <p class="note" id="copied" aria-live="polite"></p>
+        <div class="bk"><p class="pl-lab" data-i="bkH">🔐 Código de respaldo</p><p class="meta" data-i="bkL">Guárdalo en tus notas: si algún día se borran tus sellos, escríbelo aquí y vuelven.</p><div class="bkrow"><output id="bkCode" class="bkcode">—</output><button class="btn" type="button" id="bkCopy" data-i="bkCopy">Copiar código</button></div><div class="bkrow"><input id="bkIn" class="search" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-DEF" aria-label="Código de respaldo"><button class="btn gold" type="button" id="bkGo" data-i="bkGo">Recuperar</button></div><p class="note" id="bkMsg" aria-live="polite"></p></div>
+      </div>
+      <div class="regions" id="regions"></div>
+    </div>
+    <div class="certs">
+      <h3 data-i="cH">Mis certificados</h3>
+      <p class="lede" data-i="cL">Cada meta cumplida desbloquea un sello con tu nombre que puedes descargar y compartir en Instagram. Etiqueta a @rickycraftbier.</p>
+      <div class="cgrid" id="certs"></div>
+    </div>
+  </div>
+</section>
+<div class="toast" id="toast" hidden role="status"></div>
+<div class="seal" id="seal" hidden role="dialog" aria-modal="true" aria-labelledby="sT2"><div class="sbox"><h3 id="sT2"></h3><p class="meta" id="sSub" style="margin:0"></p><img id="sImg" alt=""><label class="meta" for="sName" id="sNameL"></label><input id="sName" class="search" maxlength="40" autocomplete="name"><div class="sacts"><button class="btn gold" type="button" id="sDl"></button><button class="btn" type="button" id="sX"></button></div><p class="note" id="sMsg" aria-live="polite" style="margin:0"></p></div></div>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dT">
+  <form class="dbox" id="dForm">
+    <h3 id="dT"></h3>
+    <p class="meta" id="dSub"></p>
+    <label for="dCode" class="meta" id="dL"></label>
+    <input id="dCode" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <p class="dmsg" id="dMsg" aria-live="polite"></p>
+    <div class="dacts"><button class="btn gold" type="submit" id="dOk"></button><button class="btn" type="button" id="dX"></button></div>
+    <button class="linkb" type="button" id="dSelf"></button>
+  </form>
+</div>
+
+<style>
+.scene{background:var(--band);color:#fff}
+.scene .lede{color:#cfe2e6}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
+.scol h3{font-size:22px;padding-bottom:8px;border-bottom:3px solid var(--gold);margin-bottom:10px}
+.scol.red h3{border-color:var(--red)}
+.scol.dim h3{border-color:#5d8792}
+.it{padding:8px 0}
+.it b{display:block}
+.it span{font-size:14px;color:#cfe2e6}
+.scene a{color:#fff}
+@media(max-width:960px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band scene" id="escena">
+  <div class="wrap">
+    <h2 data-i="scH">Lo que se mueve en la escena</h2>
+    <p class="lede" data-i="scL">Aperturas, proyectos en camino y cervecerías que puedes encontrar en barras y tiendas aunque no tengan taproom propio.</p>
+    <div class="sgrid">
+      <div class="scol red"><h3 data-i="sc1">Abrió hace poco</h3><div id="scNew"></div></div>
+      <div class="scol"><h3 data-i="sc2">En camino</h3><div id="scSoon"></div></div>
+      <div class="scol"><h3 data-i="sc3">Sin taproom: búscalas en barras</h3><div id="scNo"></div></div>
+      <div class="scol dim"><h3 data-i="sc4">En pausa o cerradas</h3><div id="scGone"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.eco{--petrol:light-dark(#0f4c5c,#8fd0de);background:var(--card)}
+.eco-banner{display:grid;grid-template-columns:auto minmax(0,1fr);border-radius:18px;overflow:hidden;background:#0f4c5c;color:#fff;margin-top:22px}
+.eco-banner .t{padding:18px 26px;font:700 clamp(40px,6vw,72px)/.9 "Zilla Slab",serif;border-right:4px solid var(--card);text-transform:uppercase}
+.eco-banner .t small{display:block;font-size:.42em;color:var(--gold);margin-bottom:4px}
+.eco-banner .s{padding:18px 26px;align-self:center;font:700 clamp(18px,2.3vw,24px)/1.25 "Zilla Slab",serif}
+.eco-banner .s b{color:var(--gold)}
+.eco-ring{position:relative;max-width:700px;aspect-ratio:1;margin:30px auto 56px}
+.eco-ring .ring{position:absolute;inset:12%;border:5px solid var(--gold);border-radius:50%}
+.eco-center{position:absolute;left:50%;top:50%;width:48%;transform:translate(-50%,-55%);text-align:center;color:var(--petrol)}
+.eco-center svg{display:block;width:100%}
+.eco-center b{display:block;font:700 clamp(17px,2.4vw,24px)/1.1 "Zilla Slab",serif;text-transform:uppercase;margin-top:6px}
+.eco-center small{font:700 clamp(12px,1.5vw,15px) "Public Sans";letter-spacing:.04em;text-transform:uppercase}
+.eco-node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:20%;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink)}
+.eco-node i{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;background:var(--bg);border:4px solid var(--gold);color:var(--petrol);transition:transform .15s,border-color .15s}
+.eco-node i svg{width:54%}
+.eco-node span{position:absolute;top:100%;margin-top:6px;width:150%;text-align:center;font:700 clamp(12px,1.6vw,16px)/1.15 "Zilla Slab",serif;color:var(--petrol);background:var(--card);border-radius:6px;padding:2px 4px}
+.eco-node:hover i,.eco-node:focus-visible i{transform:scale(1.06);border-color:var(--red)}
+.eco-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.eco-card{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:20px;scroll-margin-top:calc(var(--hh,64px) + 16px)}
+.eco-card.wide{grid-column:1/-1}
+.eco-card:target{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.eco-card h3{display:flex;align-items:center;gap:10px;font-size:22px;color:var(--petrol)}
+.eco-card h3 svg{flex:none;width:36px;height:36px}
+.eco-card p{margin:8px 0 0}
+.hcount{margin:16px 0 8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.handles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:6px 10px}
+.handles a{display:flex;align-items:center;gap:8px;min-height:38px;padding:4px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;min-width:0}
+.handles a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.handles a svg{flex:none;width:16px;height:16px;color:var(--goldink)}
+.handles a:hover,.handles a:focus-visible{background:color-mix(in srgb,var(--gold) 22%,transparent);border-color:var(--gold)}
+.trwrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.trmap{background:#0f4c5c;border-radius:14px;padding:8px}
+.trmap svg{display:block;width:100%}
+.trp{cursor:pointer;outline:none}.trp .hit{fill:transparent}.trp .dot{fill:var(--gold);stroke:#0f4c5c;stroke-width:3}
+.trp.on .dot{fill:#fff;stroke:var(--red);stroke-width:4}.trp:focus-visible .dot{stroke:var(--red);stroke-width:4}
+#trSel{margin-top:4px}
+.trinfo{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.trinfo b{display:block;font-size:17px}.trinfo .meta{display:block}
+.tracts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.eco-card .tracts .btn{margin-top:0}.tracts svg{width:16px;height:16px}
+@media(max-width:760px){.trwrap{grid-template-columns:minmax(0,1fr)}}
+.eco-card .btn{margin-top:14px;min-height:40px;font-size:14px;max-width:100%;text-align:center;padding-block:8px;line-height:1.25}
+.eco-node span{hyphens:auto;overflow-wrap:anywhere}
+.eco-motto{text-align:center;margin:36px 0 0;font:700 clamp(22px,3.4vw,34px)/1.2 "Zilla Slab",serif;color:var(--petrol);text-transform:uppercase}
+.eco-motto span{color:var(--goldink)}
+@media(max-width:700px){
+.eco-banner{grid-template-columns:minmax(0,1fr)}.eco-banner .t{border-right:0;border-bottom:4px solid var(--card)}
+.eco-ring{aspect-ratio:auto;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0 32px}
+.eco-ring .ring{display:none}
+.eco-center{position:static;transform:none;width:78%;grid-column:1/-1;margin:0 auto 8px}
+.eco-node{position:static;transform:none;width:auto;flex-direction:column;justify-content:flex-start;gap:8px;padding:12px 8px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
+.eco-node i{flex:none;width:52px;border-width:3px}
+.eco-node span{position:static;width:100%;margin:0;padding:0;background:none;text-align:center;font-size:15px;overflow-wrap:anywhere;hyphens:auto}
+}
+</style>
+<section class="band eco" id="eco">
+  <div class="wrap">
+    <h2 data-i="ecoH">El ecosistema</h2>
+    <p class="lede" data-i="ecoL">Toca cada pieza para conocer quién la mueve en Puerto Rico.</p>
+    <div class="eco-banner" id="ecoBan"></div>
+    <div class="eco-ring">
+      <div class="ring"></div>
+      <div class="eco-center"><svg viewBox="0 -45 1000 400" aria-hidden="true"><g stroke="#f2b134" stroke-width="7" stroke-linecap="round"><path d="M438 39.4L406 25.8M453.3 13.3L429.3-10.7M477.4-2L465.8-34M500-4V-38M522.6-2L534.2-34M546.7 13.3L570.7-10.7M562 39.4L594 25.8"/></g><circle cx="500" cy="62" r="52" fill="#f2b134"/><use href="#prland" style="fill:var(--petrol);stroke:none"/></svg><b>Puerto Rico</b><small>Craft Beer Ecosystem</small></div>
+      <div id="ecoNodes" style="display:contents"></div>
+    </div>
+    <div class="eco-cards" id="ecoCards"></div>
+    <p class="eco-motto" id="ecoMotto"></p>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.about p{max-width:60ch}
+.box{background:var(--card);border-radius:16px;padding:22px}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:8px 0 0;padding-left:20px}
+.pods{display:grid;gap:8px;margin-top:10px}
+.pods a{font-weight:600}
+.pod span{display:block}
+.pod .plinks{font-size:14px;margin-top:2px}
+.rhead{display:grid;grid-template-columns:clamp(170px,20vw,240px) minmax(0,1fr);align-items:end;gap:22px;margin-bottom:18px}
+.rhead img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:60% 40%;border-radius:20px;border:3px solid var(--gold);background:var(--card)}
+@media(max-width:640px){.rhead{grid-template-columns:minmax(0,1fr);gap:14px}.rhead img{aspect-ratio:4/3}}
+.cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:8px 24px}
+.cv h3{font-size:19px;margin-bottom:4px}
+.cv ul{list-style:none;margin:0;padding:0}
+.cv li{position:relative;padding:4px 0 4px 18px;font-size:15px}
+.cv li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.cv li b{font-weight:700}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1.5px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.alogo{grid-column:1/-1;display:flex;justify-content:center;margin-top:8px}.alogo img{height:clamp(120px,16vw,170px);width:auto}
+</style>
+<section class="band" id="ricky">
+  <div class="wrap about">
+    <div>
+      <div class="rhead"><img src="ricky.jpg" alt="William Ricky Quintana" width="1000" height="1000" loading="lazy"><h2 data-i="abH">Hecho por RickyCraftBier</h2></div>
+      <p data-i="ab0">William Ricky Quintana, creador de RickyCraftBier, es Certified Cicerone®, educador y divulgador de la cultura cervecera, con formación especializada en evaluación sensorial, estilos, ciencia de la cerveza y maridaje gastronómico.</p>
+      <p data-i="abM">Su misión es educar, conectar y promover la cultura cervecera, facilitando el descubrimiento y la apreciación de la cerveza artesanal, con especial énfasis en la industria de Puerto Rico.</p>
+      <p data-i="ab1">Ricky lleva desde 2019 compartiendo el mapa de la cerveza artesanal de Puerto Rico en Instagram. Este Explorador expande el mapa a todo el Ecosistema y mantiene al día a los usuarios con las novedades, los lanzamientos de cervezas y las rutas cerveceras.</p>
+      <p><a class="btn gold" href="https://www.instagram.com/rickycraftbier/" data-i="abBtn">Seguir a @rickycraftbier</a></p>
+      <div class="box cv" style="margin-top:22px">
+        <div><h3 data-i="crH">Formación y credenciales</h3><ul>
+          <li><b>Certified Cicerone®</b></li>
+          <li data-i="cr2">WSET Level 2 – Espirituosos</li>
+          <li data-i="cr3">Mastering Beer &amp; Food – Maridaje de cerveza y comida</li>
+          <li data-i="cr4">CRBF Beer School – Nivel experto</li>
+          <li data-i="cr5">Instituto de la Cerveza – Nivel avanzado</li>
+          <li data-i="cr6">Science of Beer / Science Hub – Nivel experto</li>
+        </ul></div>
+        <div><h3 data-i="foH">Áreas de enfoque</h3><ul>
+          <li data-i="fo1">Educación y cultura cervecera</li>
+          <li data-i="fo2">Evaluación sensorial y estilos de cerveza</li>
+          <li data-i="fo3">Juez en competencias cerveceras</li>
+          <li data-i="fo4">Diseño y dirección de experiencias de maridaje</li>
+          <li data-i="fo5">Divulgación de la industria cervecera puertorriqueña</li>
+          <li data-i="fo6">Creador de The Craft Beer Island Explorer</li>
+        </ul></div>
+      </div>
+      <div class="box" style="margin-top:22px"><h3 data-i="podH">Podcasts y medios que Ricky recomienda</h3><div class="pods">
+        <a href="https://lupuloshermanos.com/noticias">Desde la Barra · Lúpulos Hermanos</a>
+        <div class="pod"><span data-i="pod1">LecheCoco Productions · escena cervecera boricua, cine y cultura</span><span class="plinks"><a href="https://www.youtube.com/@LecheCocoProductionsPR">YouTube</a> · <a href="https://open.spotify.com/show/4vivL0cyQmWRhu6juWFyS9">Spotify</a></span></div>
+        <div class="pod"><span data-i="pod2">Breaking News Beer &amp; Coffee · entrevistas con la industria</span><span class="plinks"><a href="https://www.youtube.com/c/BREAKINGNEWSBEERCOFFEE">YouTube</a> · <a href="https://podcasts.apple.com/podcast/id1535582030">Apple Podcasts</a></span></div>
+        <div class="pod"><span data-i="pod4">False Bottomed Girls · Jen Blair y Rachael Hudson conversan sobre estilos, degustación y educación cervecera</span><span class="plinks"><a href="https://podcasts.apple.com/us/podcast/false-bottomed-girls/id1475428386">Apple Podcasts</a> · <a href="https://underthejenfluence.beer/store/p/free-beer-style-comparison-chart-download" data-i="pod4b">Tabla de estilos de Jen Blair</a></span></div>
+        <div class="pod"><span data-i="pod5">The Beer Enthusiasts · Scott Fielder y Chris Crowe analizan cervezas, sus descriptores sensoriales y maridajes</span><span class="plinks"><a href="https://www.youtube.com/channel/UC6uqD0aYRBKHj4DBXlMtSyA">YouTube</a></span></div>
+      </div></div>
+    </div>
+    <div class="box">
+      <h3 data-i="bzH">¿Tienes una cervecería o un negocio de cerveza artesanal?</h3>
+      <p data-i="bzL">Que tu ficha esté completa ayuda a que la gente llegue. Envíale a Ricky por mensaje directo:</p>
+      <ul><li data-i="bz1">Horario actualizado y días cerrados</li><li data-i="bz2">Una foto del taproom</li><li data-i="bz3">Si sirves comida o recibes food trucks</li><li data-i="bz4">Si admites niños y mascotas</li><li data-i="bz5">Tus próximos eventos y lanzamientos</li></ul>
+      <p style="margin-top:14px"><a class="btn" href="https://www.instagram.com/rickycraftbier/" data-i="bzBtn">Escribir por Instagram</a></p>
+    </div>
+    <div class="alogo"><img src="logo.png" alt="RickyCraftBier" width="148" height="192" loading="lazy"></div>
+  </div>
+</section>
+<footer><div class="wrap"><span data-i="ft1">Datos: The Craft Beer Island Explorer · revisado en diciembre de 2026.</span><span data-i="ft2">Bebe con moderación. Si tomas, no guíes.</span></div></footer>
+
+<script>
+{
+const EN={by:'The Craft Beer Island Explorer',nMap:'Map',nAg:'This week',nRt:'Routes',nPp:'Passport',nSc:'The scene',nAb:'About Ricky',nEco:'Ecosystem',ecoH:'The ecosystem',ecoL:'Tap each piece to meet who drives it in Puerto Rico.',follow:'Follow on Instagram',
+h1:'Where to drink craft beer in Puerto Rico',lede:'The interactive explorer of Puerto Rico’s craft beer: tap a pin or a region, plan your route and stamp your passport.',stT:'taprooms',stP:'towns',stE:'events this week',lgNew:'Recently opened',lgNum:'Numbers match the list',gmap:'Open the map in Google Maps',
+qL:'Search by name or town',fFood:'Serves food',fBrew:'Brewed on site',fTodo:'Missing from my passport',fAz:'Sort A–Z',reset:'Clear filters',hours:'Hours change: check each place’s social media before you go. Spot a mistake? Let us know on Instagram.',
+agH:'This week in the scene',agL:'Releases, festivals and live music at taprooms and local beer bars. Puerto Rico time; every event links to its announcement.',agNow:'This week',agNext:'Coming weeks',runH:'Puerto Rico Brewery Running Series · season 4',runL:'Races that finish at a brewery. Dates subject to change.',
+rtH:'Ready-to-go routes',rtL:'Build your own route of 2 to 8 stops in any area, or follow one of the recommended routes. The button opens Google Maps with every stop in order from wherever you are.',plH:'Build your route',plL:'Pick the town you’re in and we’ll line up the closest taprooms, in order. You can also limit the route to one area.',plZ:'Area',plFrom:'📍 Near me: which town are you in?',plGeo:'📍 Use my location',plN:'Stops',rtReady:'Or follow one of the recommended routes',safe:'Before you go: pick a designated driver or take the Tren Urbano. The train route needs no car; you just walk from each station.',
+ppH:'My beer passport',ppL:'When you visit a taproom, tap “I’ve been here!” to earn your stamp and 10 points. Complete a region or one of the recommended routes for a special seal and 50 more points; complete the whole island and become an Ambassador. Saved on this phone.',ptsL:'points',cH:'My certificates',cL:'Each goal completed unlocks a seal with your name that you can download and share on Instagram. Tag @rickycraftbier.',copy:'Copy my progress',bkH:'🔐 Backup code',bkL:'Save it in your notes: if your stamps ever disappear, type it here to bring them back.',bkCopy:'Copy code',bkGo:'Restore',clear:'Clear stamps',
+scH:'What’s moving in the scene',scL:'Openings, projects on the way, and breweries you can find in bars and shops even without their own taproom.',sc1:'Recently opened',sc2:'On the way',sc3:'No taproom: find them in bars',sc4:'Paused or closed',
+abH:'Made by RickyCraftBier',ab1:'Ricky has been sharing Puerto Rico’s craft beer map on Instagram since 2019. This Explorer expands the map to the whole Ecosystem and keeps users up to date on the latest news, beer releases and beer routes.',abBtn:'Follow @rickycraftbier',ab0:'William Ricky Quintana, creator of RickyCraftBier, is a Certified Cicerone®, educator and communicator of beer culture, with specialized training in sensory evaluation, beer styles, beer science and food pairing.',abM:'His mission is to educate, connect and promote beer culture, helping people discover and appreciate craft beer, with a special focus on Puerto Rico’s brewing industry.',crH:'Training and credentials',cr2:'WSET Level 2 – Spirits',cr3:'Mastering Beer & Food – Beer and food pairing',cr4:'CRBF Beer School – Expert level',cr5:'Instituto de la Cerveza – Advanced level',cr6:'Science of Beer / Science Hub – Expert level',foH:'Areas of focus',fo1:'Beer education and culture',fo2:'Sensory evaluation and beer styles',fo3:'Beer competition judge',fo4:'Designing and leading beer pairing experiences',fo5:'Promoting Puerto Rico’s brewing industry',fo6:'Creator of The Craft Beer Island Explorer',podH:'Podcasts and media Ricky recommends',pod1:'LecheCoco Productions · Puerto Rican beer scene, film and culture',pod2:'Breaking News Beer & Coffee · industry interviews',pod4:'False Bottomed Girls · Jen Blair and Rachael Hudson talk beer styles, tasting and beer education',pod4b:'Jen Blair’s style chart',pod5:'The Beer Enthusiasts · Scott Fielder and Chris Crowe break down beers, their sensory descriptors and pairings',
+bzH:'Own a brewery or a craft beer business?',bzL:'A complete listing helps people find you. Send Ricky a direct message with:',bz1:'Current hours and closed days',bz2:'A photo of the taproom',bz3:'Whether you serve food or host food trucks',bz4:'Whether kids and pets are welcome',bz5:'Your upcoming events and releases',bzBtn:'Message on Instagram',
+ft1:'Data: The Craft Beer Island Explorer · reviewed December 2026.',ft2:'Drink responsibly. Don’t drink and drive.'};
+let lang='es';try{lang=localStorage.getItem('cbi-lang')||'es'}catch(e){}
+const L=(es,en)=>lang==='en'?en:es;
+const S=26628.8956,TX=31290.4762,TY=8816.9926,R=Math.PI/180;
+const P=(lat,lon)=>[S*lon*R+TX,TY-S*Math.log(Math.tan(Math.PI/4+lat*R/2))];
+const ig=h=>'https://www.instagram.com/'+h+'/';
+// [id,name,town,region,flags,address,lat,lon,link]  flags: c=comida f=fabrica en sitio s=satélite n=nuevo
+const T=[
+['001','Brew!!! Taller Experimental · DragonStone Abbey','Río Grande','Este','f','Carr. 3 km 26.2, Bo. Jiménez, Local #2',18.383,-65.81,ig('brewtaller')],
+['002','Miramar Brewing / Old Harbor Brewery','Carolina','Norte/Metro','cf','Carr. 887 km 9.6, Parque Industrial Julio N. Matos, Lote #2',18.395,-65.975,ig('miramarbrewingpr')],
+['003','Lúpulos Hermanos','Carolina','Norte/Metro','cf','Calle A, Av. 65 de Infantería, Lote 9',18.3756,-65.9652,ig('lupuloshermanos')],
+['004','Cervecería del Callejón','San Juan','Norte/Metro','f','312 Calle San Francisco, Local B, Viejo San Juan',18.466,-66.115,ig('cerveceria.del.callejon')],
+['005','Cervecera Frutos del Edén','San Juan','Norte/Metro','cf','Altamira Reserve, 1910 Av. Jesús T. Piñero, Suite 8',18.413,-66.093,ig('cervecerafde')],
+['006','Cervecería Takabrú','Guaynabo','Norte/Metro','cf','Plazoleta 169, Carr. 169 km 4.5',18.35,-66.11,'https://www.takabru.com'],
+['007','La Esquinita Jardín Cervecero','Bayamón','Norte/Metro','cf','23-32 Calle Martí',18.399,-66.156,ig('laesquinitajardincervecero')],
+['008','Ocean Lab Brewing Co.','Carolina','Norte/Metro','c','7000 Carr. 187 RR2',18.445,-65.99,'https://bio.link/oceanlabbrewingco'],
+['009','FOK Brewing Company','Caguas','Central','cf','Carr. 189 km 2.8',18.236,-66.01,ig('fok_brewing')],
+['010','Cacique Brewing Company','Orocovis','Central','f','8829 PR-155 km 28.3, Ramos Antonini',18.245,-66.4,ig('caciquebrewingcompany')],
+['011','Cervecería Montuna','Adjuntas','Central','cf','22 Calle Dr. Barbosa',18.163,-66.723,ig('cerveceriamontuna')],
+['012','Señorial Brewing / Birriola','Ponce','Sur','cs','Calle Marginal',18.01,-66.6,ig('birriolapr')],
+['013','Boxlab Brewing Company','Aguadilla','Oeste','cf','Carr. 110 km 31.6',18.47,-67.115,ig('boxlabpr')],
+['014','Cervezas Camacho / La Grifería','Aguadilla','Oeste','s','Kioscos #9 y #10, Paseo Real Marina',18.43,-67.157,'https://lagriferiapr.com/'],
+['015','Rincón Beer Company','Rincón','Oeste','cf','15 Calle Muñoz Rivera',18.34,-67.251,'https://rinconbeerco.com'],
+['016','Boquerón Brewing Co.','Cabo Rojo','Oeste','f','PR-101 km 17.2, Boquerón',18.026,-67.168,ig('lacerveceraboqueron')],
+['017','Pura Vida Brewery','Cabo Rojo','Oeste','f','PR-100 km 4.6',18.065,-67.15,ig('puravidabrew')],
+['018','Reina Mora Brewing Co.','Sabana Grande','Oeste','f','Betances #49, Plaza de Mercado, Suite #19',18.078,-66.961,ig('reinamorabrewing')],
+['019','Cervecera Montañera','Ciales','Central','','Carr. 149, Unidad Solar 3, Bo. Jaguas',18.336,-66.47,ig('cerveceramontanera')],
+['020','Alba Biergarten Brewing Co.','Villalba','Sur','c','Carr. 149 km 58.7',18.13,-66.495,ig('alba_biergarten')],
+['036','Ocean Lab · Viejo San Juan','San Juan','Norte/Metro','c','02 Calle Marina',18.464,-66.111,'https://bio.link/oceanlabtaproom'],
+['037','Ocean Lab · San Patricio','Guaynabo','Norte/Metro','c','San Patricio Plaza, SQ1, 100 Av. San Patricio',18.408,-66.098,'https://bio.link/oceanlabtaproom'],
+['038','Boxlab · Viejo San Juan','San Juan','Norte/Metro','','70 Caleta de San Juan',18.4659,-66.1192,'https://linktr.ee/BoxlabBrewingCompany'],
+['041','4 Gallos Casa Cervecera','San Juan','Norte/Metro','cn','6 Calle Julián E. Blanco, Local 1, Río Piedras',18.4026,-66.0531,ig('4gallos_cerveceria')]
+];
+const tap=T.map(r=>{const [x,y]=P(r[6],r[7]);return{id:r[0],n:r[1],t:r[2],g:r[3],f:r[4],a:r[5],la:r[6],lo:r[7],x,y,l:r[8],q:r[1]+', '+r[5]+', '+r[2]+', Puerto Rico',r:r[1].replace(/!+/g,'').replace(/\s*[·\/]\s*/g,' ').trim()+', '+r[2]+', Puerto Rico'}}).sort((a,b)=>{const O=['Oeste','Sur','Central','Norte/Metro','Este'];const F=['011'];return O.indexOf(a.g)-O.indexOf(b.g)||(F.includes(b.id)-F.includes(a.id))||Math.round(b.la/0.025)-Math.round(a.la/0.025)||a.lo-b.lo});
+tap.forEach((p,i)=>p.k=i+1);
+for(let it=0;it<80;it++)for(let i=0;i<tap.length;i++)for(let j=i+1;j<tap.length;j++){const a=tap[i],b=tap[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;if(d<11){const m=(11-d)/2/d;a.x-=dx*m;a.y-=dy*m;b.x+=dx*m;b.y+=dy*m}}
+const byId=Object.fromEntries(tap.map(p=>[p.id,p]));
+const REG=['Oeste','Sur','Central','Norte/Metro','Este'];
+const RN={'Oeste':'West','Sur':'South','Central':'Central','Norte/Metro':'North / Metro','Este':'East','Toda la isla':'Whole island','Zona Metro':'Metro area'};
+const rn=g=>L(g,RN[g]||g);
+// [title es,title en,type es,type en,venue,town,start,end,desc es,desc en,url]
+const E=[
+['Marbella en Almíbar: collab con Cervecería del Callejón','Marbella at Almíbar: a collab with Cervecería del Callejón','Lanzamiento','Release','Almíbar Coffee & Beer Gallery','Vega Baja','2026-12-07T00:00','2026-12-13T00:00','Almíbar celebra el Puerto Rico Beer Week con Marbella, su Golden Ale de 5.1% ABV hecha con Cervecería del Callejón, en barril. También tienen cervezas locales en tap.','Almíbar celebrates Puerto Rico Beer Week with Marbella, its 5.1% ABV Golden Ale brewed with Cervecería del Callejón, on draft. Local beers on tap too.','https://www.instagram.com/p/Dgp6F8JgNgH/'],
+['Taberna Historia en Frutos del Edén','Taberna Historia at Frutos del Edén','Charla','Talk','Cervecera Frutos del Edén','San Juan','2026-12-08T19:00','2026-12-08T21:00','Primera edición: Ángel Irizarry (Historia Sensei) y Pablo José Pérez (TheWhiskeyrican) conversan sobre «La conquista de Puerto Rico: mabí vs. vino». Parte del Puerto Rico Beer Week.','First edition: Ángel Irizarry (Historia Sensei) and Pablo José Pérez (TheWhiskeyrican) talk about “The conquest of Puerto Rico: mabí vs. wine.” Part of Puerto Rico Beer Week.','https://www.instagram.com/p/DgXo61KJegO/'],
+['Brendaly Rivera y Lizma en Adrede','Brendaly Rivera and Lizma at Adrede','Música en vivo','Live music','Adrede Taberna Cervecera','Cayey','2026-12-11T19:00','2026-12-11T23:00','Noche de música en vivo con Brendaly Rivera y Lizma. Parte del Puerto Rico Beer Week.','A night of live music with Brendaly Rivera and Lizma. Part of Puerto Rico Beer Week.','https://www.instagram.com/p/DgiG1zWNpC5/'],
+['Basiko en vivo y vuelve la Tumba Coco Stout','Basiko live and the return of Tumba Coco Stout','Música en vivo','Live music','Cervecería Takabrú','Guaynabo','2026-12-11T20:00','2026-12-11T23:00','La banda Basiko toca en vivo y regresa la Tumba Coco Stout de temporada. Parte del Puerto Rico Beer Week.','The band Basiko plays live and the seasonal Tumba Coco Stout is back. Part of Puerto Rico Beer Week.','https://www.puertoricobeerweek.com/eventos/2026-musica-en-vivo-y-el-regreso-de-tumba-coco-stout-en-cervecera-takabru-en-guaynabo'],
+['Junte en Montuna con REBL Brewery','Junte at Montuna with REBL Brewery','Tap takeover','Tap takeover','Cervecería Montuna','Adjuntas','2026-12-12T14:00','2026-12-12T22:00','Cierre del Puerto Rico Beer Week en el Día Nacional de la Cerveza Puertorriqueña: REBL Brewery, de Utuado, trae sus cervezas de temporada de los Reyes Magos. Gaspar, Blonde Ale con notas de postres navideños (panes reciclados, jengibre, pasas y canela); Melchor, IPA con aroma a pino navideño; y Baltazar, Stout inspirada en el coquito, con agua de coco y canela, añejada en coco.','Closing Puerto Rico Beer Week on National Puerto Rican Beer Day: REBL Brewery from Utuado brings its Three Kings seasonal beers. Gaspar, a Blonde Ale with holiday-dessert notes (upcycled bread, ginger, raisins and cinnamon); Melchor, an IPA with a Christmas-pine aroma; and Baltazar, a coquito-inspired Stout with coconut water and cinnamon, aged on coconut.','https://www.instagram.com/p/Dg0vIf0h5-c/'],
+['Lazy Run 0.05K en Adrede','Lazy Run 0.05K at Adrede','Carrera','Race','Adrede Taberna Cervecera','Cayey','2026-12-13T18:00','2026-12-13T23:59','Su primera carrera navideña de 50 metros, sin entrenar, a beneficio de Renacer Social.','Their first Christmas race: 50 meters, no training needed, benefiting Renacer Social.','https://www.instagram.com/p/DgP80mWxhuM/'],
+['Festival del Edén: segundo aniversario','Festival del Edén: second anniversary','Aniversario','Anniversary','Cervecera Frutos del Edén','San Juan','2026-12-27T00:00','2026-12-28T00:00','Frutos del Edén celebra dos años haciendo cerveza. Pronto anunciarán la hora y los detalles.','Frutos del Edén celebrates two years of brewing. Time and details coming soon.','https://www.instagram.com/p/Dgp3bRfJFoC/'],
+['Homebrew Fest 2026','Homebrew Fest 2026','Festival','Festival','La Esquinita Jardín Cervecero','Bayamón','2026-12-12T15:00','2026-12-12T21:00','Cerveza casera con votación del público.','Homebrew with a people’s-choice vote.','https://form.jotform.com/262704643553862'],
+['5K cervecero en el Viejo San Juan','Old San Juan beer 5K','Carrera','Race','Boxlab · Viejo San Juan','San Juan','2026-12-12T15:30','2026-12-12T23:00','Arranque de la temporada 4 de la Puerto Rico Brewery Running Series, en triple colaboración con Cervecería del Callejón, Boxlab y La Taberna Lúpulo. Dorsales desde las 3:30 p. m.; salida desde Boxlab a las 5:00 p. m.','Season 4 kickoff of the Puerto Rico Brewery Running Series, a triple collab with Cervecería del Callejón, Boxlab and La Taberna Lúpulo. Bib pickup from 3:30 p.m.; the race starts at Boxlab at 5:00 p.m.','https://www.puertoricobeerweek.com/eventos/2026-dia-nacional-de-la-cerveza-puertorriquena-con-pr-brewery-running-series-en-viejo-san-juan'],
+['Party Navideño en Boquerón Brewing Co.','Christmas Party at Boquerón Brewing Co.','Fiesta navideña','Christmas party','Boquerón Brewing Co.','Cabo Rojo','2026-12-12T13:00','2026-12-12T23:59','Encienden la Navidad 2026: desde la 1:00 p. m., pop-up de Migue’s Smoke Lab con un menú ahumado navideño; desde las 4:00 p. m., junte musical con La Vellonera de Tito. Trae tu instrumento y únete a la descarga.','They light up Christmas 2026: from 1:00 p.m., a Migue’s Smoke Lab pop-up with a smoked holiday menu; from 4:00 p.m., a music jam with La Vellonera de Tito. Bring your instrument and join in.','https://www.instagram.com/p/DgtF_PEGOwY/'],
+['Beer Yoga en Cervecería del Callejón','Beer Yoga at Cervecería del Callejón','Yoga y cerveza','Yoga and beer','Cervecería del Callejón','San Juan','2026-12-12T13:00','2026-12-12T15:00','Sesión de Beer Yoga con Dharana Yoga en el Viejo San Juan, para calentar antes del National PR Beer Run. $26 por persona, incluye la clase y una cerveza. Por reservación.','A Beer Yoga session with Dharana Yoga in Old San Juan, a warm-up before the National PR Beer Run. $26 per person, includes the class and one beer. Reservation required.','https://www.instagram.com/p/DgjG8Nqp8Qd/'],
+['Fiesta de Fin de Año: The Last Dance','Year-End Party: The Last Dance','Fiesta de fin de año','Year-end party','Almíbar Coffee & Beer Gallery','Vega Baja','2026-12-26T16:00','2026-12-26T23:59','Artesanos, música y cerveza en la calle José Julián Acosta: Irving Emilio, Los Pleneros de la Vega, Orquesta de Salsa, Vinilo Nostalgia Full Band y DJ Emil Cedeño. Libre de costo.','Artisans, music and beer on Calle José Julián Acosta: Irving Emilio, Los Pleneros de la Vega, a salsa orchestra, Vinilo Nostalgia Full Band and DJ Emil Cedeño. Free entry.','https://www.instagram.com/p/DgtZd58AjGb/'],
+['El Festín Navideño en Pura Vida','El Festín Navideño at Pura Vida','Fiesta navideña','Christmas party','Pura Vida Brewery','Cabo Rojo','2026-12-19T13:00','2026-12-19T22:00','Comunidad, thrift shop y cerveza, con música de Tato Torres y Chivo Loco. De 1:00 a 10:00 p. m.','Community, a thrift shop and beer, with music by Tato Torres y Chivo Loco. From 1:00 to 10:00 p.m.','https://www.instagram.com/p/DgqmscjEZiY/'],
+['Mercado Navideño en The Beer Box','Christmas Market at The Beer Box','Mercado navideño','Christmas market','The Beer Box','Aguadilla','2026-12-19T18:00','2026-12-20T00:00','La Base Colectivo con arte local y vinilos de Phonowarp.','La Base Colectivo with local art and a vinyl set by Phonowarp.','https://www.instagram.com/p/Dgh4DAvqYXF/'],
+['Beer & Paint','Beer & Paint','Taller de pintura','Painting workshop','Brew Taller Experimental','Río Grande','2026-12-19T15:00','2026-12-19T18:00','$40 por persona. Reserva por ATH Móvil.','$40 per person. Book via ATH Móvil.','https://www.instagram.com/p/DfiQFXcJAQ8/'],
+['Despedimos el 2026 en Beers & Flowers','Saying goodbye to 2026 at Beers & Flowers','Fin de año','Year-end','Beers & Flowers','Aibonito','2026-12-19T00:00','2026-12-20T00:00','Despedida de año con cerveza artesanal y comida en Aibonito.','A year-end send-off with craft beer and food in Aibonito.','https://www.instagram.com/reel/DgiL3OzAKmD/'],
+['Año Nuevo en Aibonito: de la Padial al Casco Urbano','New Year’s Day in Aibonito: from La Padial to the town center','Actividad del pueblo','Town celebration','Beers & Flowers','Aibonito','2027-01-01T00:00','2027-01-02T00:00','Beers & Flowers abre el 1 de enero para recibir la actividad del pueblo de Aibonito, que va de la Padial al casco urbano. Buena parada si vas a estar por el pueblo.','Beers & Flowers opens on January 1 for the town of Aibonito’s celebration, which runs from La Padial to the town center. A good stop if you’re in town.','https://www.instagram.com/beersandflowersaibonito/']
+];
+const RUN=[['2026-12-12','Cervecería del Callejón, Boxlab y La Taberna Lúpulo (arranque de temporada)','Viejo San Juan'],['2027-01-09','Sandbar','Culebra'],['2027-01-16','La Esquinita Brewhouse','Bayamón'],['2027-02-06','Scryer Rum & Barrelhouse (Run for Rum)','Viejo San Juan'],['2027-02-20','Frutos del Edén','San Juan'],['2027-03-06','100x35','San Juan'],['2027-03-13','La Grifería','Aguadilla'],['2027-04-03','Pepo’s Beer Garden','Fajardo'],['2027-04-17','Cervecería Montuna','Adjuntas'],['2027-04-24','Cervecera Montañera','Ciales']];
+const RUNS='https://www.instagram.com/p/Dd9XSKKlqTq/';
+const ROUTES=[
+{n:['Tren Urbano sin carro','Tren Urbano, no car'],m:['Bayamón → Río Piedras · 3 paradas a pie desde la estación','Bayamón → Río Piedras · 3 stops, a walk from each station'],ids:['007','005','041'],sub:[['Estación Bayamón','Bayamón station'],['Estación Martínez Nadal','Martínez Nadal station'],['Estación Río Piedras','Río Piedras station']],mode:'transit'},
+{n:['Atardecer en el Oeste','West coast sunset'],m:['Aguadilla → Cabo Rojo · costa oeste en un día','Aguadilla → Cabo Rojo · the west coast in a day'],ids:['013','014','015','017','016'],sub:[['Para empezar con almuerzo','Start with lunch'],['En el malecón de Aguadilla','On the Aguadilla waterfront'],['Frente al surf de Rincón','By the Rincón surf'],['De camino al sur','On the way south'],['Cierra viendo el atardecer','Finish with the sunset']]},
+{n:['Cervezas de montaña','Mountain beers'],m:['Ciales → Adjuntas · carreteras de la Cordillera','Ciales → Adjuntas · Cordillera Central roads'],ids:['019','010','020','011'],sub:[['Arranque temprano','Early start'],['Por la PR-155','Along PR-155'],['Biergarten con comida','Beer garden with food'],['Cierre en el pueblo del café','End in coffee country']]}
+];
+const NEWS={new:[['Beer Therapy',['Tapas y drinks. Apertura oficial el 12 de diciembre de 2026 en Guaynabo (11 Avenida Esmeralda, Local 3).','Tapas and drinks. Officially opened on 12 December 2026 in Guaynabo (11 Avenida Esmeralda, Local 3).'],'https://www.instagram.com/reel/Dg23BM9ik4U/'],['4 Gallos Casa Cervecera',['Soft opening el 28 de noviembre de 2026 en Río Piedras. Cerveza por contrato mientras sale su permiso de brewer; cocina con picadera.','Soft-opened on 28 November 2026 in Río Piedras. Contract-brewed beer while its brewing permit comes through; kitchen with bar snacks.'],'https://lupuloshermanos.com/noticias']],
+soon:[['Tribu Brewing',['Taproom proyectado en Adjuntas.','Taproom planned in Adjuntas.'],ig('tribubrewingco')],['Central 821',['Producción en Guánica; taproom en otra localidad.','Brewing in Guánica; taproom in another town.'],ig('central_821')]],
+no:[['REBL Brewery',['Utuado','Utuado'],ig('rebl.brewery')],['Ingeniero Microbrewery',['Manatí','Manatí'],ig('ingenieromicrobrewery')],['Snake Island Brewing',['Toa Baja · cerró su local en octubre de 2026 y sigue con otro modelo','Toa Baja · closed its taproom in October 2026 and continues under another model'],ig('snakeislandbrewing')]],
+gone:[['Cold Blood Brewery',['Quebradillas · en pausa desde julio de 2025','Quebradillas · paused since July 2025']],['Papá Rupe Brewing Co.',['Ponce · cerró en agosto de 2026','Ponce · closed in August 2026']],['Asomante Brewery',['Aibonito · cesó operaciones','Aibonito · ceased operations']]]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+let seen=new Set(),ver=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('pasaporte-cbi')||'[]'));ver=new Set(JSON.parse(localStorage.getItem('pasaporte-cbi-v')||'[]'))}catch(e){}
+const HASH={"001": "22088290e618d3d0548290e0", "002": "f830916ec0b1947f3e748d09", "003": "d487d6d71f0eff2171b4151e", "004": "e2571cfdb1f7d2b5af3c7248", "005": "e03b8421d8236dce1da4d196", "006": "2e8a745d755d27faa78925b9", "007": "3f0e00f8c8f618f34ffdc06d", "008": "7d6953ed2dfdee8998853a96", "009": "1c7b5566b5c16347d3cfddec", "010": "4d8a1d5e0d5021fc8b44220b", "011": "1e94ff74034be366fa1f9011", "012": "65b02f663a2fe142fb82b03f", "013": "89988dec0c8e3d6c6997dea6", "014": "5cd7dad6f9ee2725e337e240", "015": "765b3b6560eb284e65e0e703", "016": "f8ee5004b91fa9c205916195", "017": "4d0e99250a119521681efd82", "018": "4f0c1fe9e80fcf8f622a1b6f", "019": "1aeb2045721359d37daa712d", "020": "d7d802407264221e7c10cd55", "036": "6d5133185a97fc362c48527e", "037": "09e71b18481b3e77b8c0d86a", "038": "970a54621e2288baadbe942e", "041": "dd40104147e514d0ef9cccc2"};
+// QR=true vuelve al pasaporte con QR / código de la barra (versión del 8 de diciembre de 2026). QR=false: sello al tocar «¡Ya lo visité!».
+const QR=false;
+let hon=new Set();try{hon=new Set(JSON.parse(localStorage.getItem('pasaporte-cbi-h')||'[]'))}catch(e){}
+const got=id=>ver.has(id)||(!QR&&(hon.has(id)||seen.has(id)));
+const save=()=>{try{localStorage.setItem('pasaporte-cbi',JSON.stringify([...seen]));localStorage.setItem('pasaporte-cbi-v',JSON.stringify([...ver]));localStorage.setItem('pasaporte-cbi-h',JSON.stringify([...hon]))}catch(e){}};
+const st={q:'',g:'Toda la isla',food:false,brew:false,todo:false,sel:null};
+const svg=$('map'),pinsG=$('pins'),tipG=$('tipg');
+let vb=[0,40,1000,330];
+const ZONES=['Toda la isla','Oeste','Sur','Central','Zona Metro','Este'];
+const RL=[['Oeste',110,200],['Central',420,150],['Sur',350,300],['Norte/Metro',520,125],['Este',690,175]];
+const inZone=(p,z)=>z==='Toda la isla'||(z==='Zona Metro'?p.g==='Norte/Metro':p.g===z);
+const match=p=>inZone(p,st.g)&&(!st.food||p.f.includes('c'))&&(!st.brew||p.f.includes('f'))&&(!st.todo||!got(p.id))&&(!st.q||norm(p.n+' '+p.t+' '+p.a).includes(norm(st.q)));
+function target(){
+  if(st.g==='Toda la isla')return[0,40,1000,330];
+  const ps=tap.filter(p=>inZone(p,st.g));const xs=ps.map(p=>p.x),ys=ps.map(p=>p.y);
+  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  let w=Math.max(x1-x0,90)*1.5,h=w*.33;if((y1-y0)*1.5>h){h=(y1-y0)*1.6;w=h/.33}
+  return[(x0+x1)/2-w/2,(y0+y1)/2-h/2,w,h];
+}
+function drawPins(){
+  const k=vb[2]/1000,big=vb[2]<520||st.g!=='Toda la isla',r=Math.max(9*k,Math.min(big&&vb[2]>=520?20:15,vb[2]/45));
+  const pos={};tap.forEach(p=>{pos[p.id]={x:p.x,y:p.y}});
+  if(big){const zs=tap.filter(p=>inZone(p,st.g)),m=r*2.2;for(let it=0;it<40;it++)for(let i=0;i<zs.length;i++)for(let j=i+1;j<zs.length;j++){const a=pos[zs[i].id],b=pos[zs[j].id],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;if(d<m){const f=(m-d)/2/d;a.x-=dx*f;a.y-=dy*f;b.x+=dx*f;b.y+=dy*f}}}
+  pinsG.innerHTML=tap.map(p=>`<g class="pin${p.f.includes('n')?' new':''}${match(p)?'':' dim'}${st.sel===p.id?' on':''}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.k+'. '+p.n+', '+p.t)}"><circle cx="${pos[p.id].x}" cy="${pos[p.id].y}" r="${(big?r*1.15:r*.75).toFixed(2)}" stroke-width="${(1.6*k).toFixed(2)}"/>${big?`<text x="${pos[p.id].x}" y="${pos[p.id].y}" font-size="${(r*1.05).toFixed(2)}">${p.k}</text>`:''}</g>`).join('');
+  const s0=st.sel&&byId[st.sel],s=s0&&{n:s0.n,x:pos[s0.id].x,y:pos[s0.id].y};
+  tipG.innerHTML=s?`<text class="tip" x="${s.x+r*1.4}" y="${s.y-r*1.2}" style="font-size:${(26*k).toFixed(2)}px;stroke-width:${(6*k).toFixed(2)}px" text-anchor="${s.x>vb[0]+vb[2]*.6?'end':'start'}">${esc(s.n)}</text>`:'';
+  $('rlabels').style.display=vb[2]<700?'none':'';
+}
+let anim;
+function zoomTo(t){
+  cancelAnimationFrame(anim);const from=vb.slice(),t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?0:550;
+  const step=now=>{const u=D?1:Math.min(1,(now-t0)/D),e=1-(1-u)**3;vb=from.map((v,i)=>v+(t[i]-v)*e);svg.setAttribute('viewBox',vb.map(v=>v.toFixed(2)).join(' '));drawPins();if(u<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+}
+const PNOTE={'041':['Solo ha hecho soft opening. Su apertura oficial y sus próximas fechas están pendientes de confirmación.','Soft opening only. Its official opening and upcoming dates are still to be confirmed.']};
+const tagHtml=p=>[p.f.includes('n')?`<span class="tag n">${L('Nuevo','New')}</span>`:'',p.f.includes('c')?`<span class="tag">${L('Comida','Food')}</span>`:'',p.f.includes('f')?`<span class="tag">${L('Cerveza hecha aquí','Brewed here')}</span>`:'',p.f.includes('s')?`<span class="tag">${L('Taproom satélite','Satellite taproom')}</span>`:''].join('');
+function renderZoom(){$('zoom').innerHTML=ZONES.map(z=>`<button type="button" data-z="${z}" aria-pressed="${z===st.g}">${esc(rn(z))}</button>`).join('');$('rlabels').innerHTML=RL.map(([g,x,y])=>`<text class="rl" x="${x}" y="${y}">${esc(rn(g))}</text>`).join('')}
+function renderList(){
+  const ps=tap.filter(match),n=ps.length;if(st.az)ps.sort((a,b)=>a.n.localeCompare(b.n,'es',{sensitivity:'base',numeric:true}));
+  $('cnt').textContent=n+' taproom'+(n===1?'':'s')+(st.g==='Toda la isla'?'':L(' en ',' in ')+rn(st.g));
+  $('list').innerHTML=n?ps.map(p=>`<article class="card${p.f.includes('n')?' new':''}${st.sel===p.id?' on':''}" id="c${p.id}"><button class="num" data-pick="${p.id}" aria-label="${esc(L('Ver en el mapa: ','Show on map: ')+p.n)}">${p.k}</button><h3>${esc(p.n)}</h3><div class="meta">${esc(p.t)} · ${esc(rn(p.g))} · ${esc(p.a)}</div><div class="tags">${tagHtml(p)}</div>${PNOTE[p.id]?`<p class="pnote">⚠️ ${esc(L(...PNOTE[p.id]))}</p>`:''}<div class="acts"><a class="btn gold" href="${gm(p.q)}">${L('Cómo llegar','Directions')}</a><a class="btn" href="${esc(p.l)}">${p.l.includes('instagram')?'Instagram':L('Web y redes','Website')}</a><button class="btn stamp" data-stamp="${p.id}" aria-pressed="${got(p.id)}">${QR?(ver.has(p.id)?L('Sellado ✓','Stamped ✓'):seen.has(p.id)?L('Visitado · falta el código','Visited · code missing'):L('Sellar visita','Stamp visit')):(got(p.id)?L('Visitado ✓','Visited ✓'):L('¡Ya lo visité!','I’ve been here!'))}</button></div></article>`).join(''):`<div class="empty">${L('Ningún taproom cumple estos filtros. Prueba quitando alguno.','No taprooms match these filters. Try removing one.')}</div>`;
+  drawPins();
+}
+function pick(id,scroll){st.sel=st.sel===id&&!scroll?null:id;renderList();if(scroll&&st.sel){const c=$('c'+id);c&&c.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+pinsG.addEventListener('click',e=>{const g=e.target.closest('.pin');if(g)pick(g.dataset.id,true)});
+pinsG.addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.id,true)}});
+$('zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.g=b.dataset.z;st.sel=null;[...$('zoom').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderList();zoomTo(target())});
+$('q').addEventListener('input',e=>{st.q=e.target.value.trim();renderList()});
+[['fFood','food'],['fBrew','brew'],['fTodo','todo'],['fAz','az']].forEach(([id,k])=>$(id).addEventListener('click',e=>{st[k]=!st[k];e.currentTarget.setAttribute('aria-pressed',st[k]);renderList()}));
+$('reset').addEventListener('click',()=>{st.q='';st.food=st.brew=st.todo=st.az=false;$('q').value='';['fFood','fBrew','fTodo','fAz'].forEach(i=>$(i).setAttribute('aria-pressed','false'));st.g='Toda la isla';[...$('zoom').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.z==='Toda la isla'));st.sel=null;renderList();zoomTo(target())});
+let dId=null,lastFocus=null;
+let undoId=null,undoT;
+function honor(id){const p=byId[id];
+  if(got(id)){if(undoId!==id){undoId=id;clearTimeout(undoT);undoT=setTimeout(()=>{undoId=null},4000);toast(esc(L('¿Quitar el sello de '+p.n+'? Toca otra vez para quitarlo.','Remove the stamp for '+p.n+'? Tap again to remove it.')));return}
+    undoId=null;hon.delete(id);seen.delete(id);ver.delete(id);afterStamp();toast(esc(L('Sello quitado: ','Stamp removed: ')+p.n));return}
+  const before=doneGoals();hon.add(id);afterStamp();const nw=doneGoals().filter(g=>!before.includes(g));
+  if(nw.length)openSeal(nw[nw.length-1]);else toast(`<b>+10 ${L('puntos','points')}</b> · ${esc(L('Sello en ','Stamp at ')+p.n)}`)}
+function toggleStamp(id){if(!QR)return honor(id);dId=id;lastFocus=document.activeElement;const p=byId[id];$('dT').textContent=p.n;
+  $('dSub').textContent=ver.has(id)?L('Esta visita ya está sellada.','This visit is already stamped.'):L('Escanea el QR de la barra con la cámara del teléfono, o escribe el código de 6 letras que aparece debajo del QR.','Scan the QR at the bar with your phone camera, or type the 6-letter code printed under it.');
+  $('dL').textContent=L('Código de 6 letras','6-letter code');$('dOk').textContent=L('Sellar','Stamp');$('dX').textContent=L('Cerrar','Close');
+  $('dSelf').textContent=ver.has(id)?L('Quitar este sello','Remove this stamp'):seen.has(id)?L('Quitar la marca de visitado','Remove visited mark'):L('No tengo el código: solo marcar como visitado (no cuenta para certificados)','No code: just mark as visited (doesn’t count toward certificates)');
+  $('dCode').value='';$('dMsg').textContent='';$('dCode').hidden=$('dL').hidden=$('dOk').hidden=ver.has(id);$('dlg').hidden=false;setTimeout(()=>(ver.has(id)?$('dX'):$('dCode')).focus(),0)}
+function closeDlg(){$('dlg').hidden=true;dId=null;lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function afterStamp(){save();renderList();renderPassport();renderPlanOut()}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
+$('dForm').addEventListener('submit',async e=>{e.preventDefault();const id=dId,c=$('dCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!id)return;
+  if(c.length!==6){$('dMsg').textContent=L('El código tiene 6 caracteres.','The code has 6 characters.');return}
+  let ok=false;try{ok=(await sha('cbi:'+id+':'+c))===HASH[id]}catch(err){$('dMsg').textContent=L('Este navegador no puede comprobar el código.','This browser can’t check the code.');return}
+  if(ok){ver.add(id);seen.add(id);afterStamp();$('dMsg').textContent=L('¡Sellado! Visita verificada.','Stamped! Visit verified.');setTimeout(closeDlg,900)}
+  else $('dMsg').textContent=L('Ese código no corresponde a este taproom. Revísalo con el personal de la barra.','That code doesn’t match this taproom. Check it with the bar staff.')});
+$('dX').addEventListener('click',closeDlg);
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))closeDlg()});
+$('dlg').addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+$('dSelf').addEventListener('click',()=>{const id=dId;if(ver.has(id)){ver.delete(id);seen.delete(id)}else if(seen.has(id))seen.delete(id);else seen.add(id);afterStamp();closeDlg()});
+$('list').addEventListener('click',e=>{const s=e.target.closest('[data-stamp]');if(s)return toggleStamp(s.dataset.stamp);const n=e.target.closest('[data-pick]');if(n){pick(n.dataset.pick,false);$('map').scrollIntoView({block:'nearest',behavior:'smooth'})}});
+const GOALS=[...REG.map(g=>({n:[(g==='Norte/Metro'?'Explorador Norte / Metro':'Explorador '+(g==='Oeste'?'del Oeste':g==='Sur'?'del Sur':g==='Este'?'del Este':'Central')),(RN[g]+' Explorer')],s:[g==='Norte/Metro'?'Norte / Metro':g,RN[g]],ic:{'Oeste':'oeste','Sur':'sur','Central':'central','Norte/Metro':'norte','Este':'este'}[g],c:'',ids:()=>tap.filter(p=>p.g===g).map(p=>p.id)})),...ROUTES.map((r,i)=>({n:r.n,s:[['Tren Urbano','Atardecer','Montaña'][i],['Tren Urbano','Sunset','Mountains'][i]],ic:['tren','atardecer','montana'][i],c:'red',route:1,ids:()=>r.ids})),{n:['Embajador de la Cerveza Artesanal Boricua','Puerto Rican Craft Beer Ambassador'],s:['Embajador','Ambassador'],ic:'amb',c:'gold',amb:1,ids:()=>tap.map(p=>p.id)}];
+const doneGoals=()=>GOALS.filter(gl=>gl.ids().every(got));
+const points=()=>tap.filter(p=>got(p.id)).length*10+doneGoals().length*50;
+let tt;function toast(html){const e=$('toast');e.innerHTML=html;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6000)}
+async function fromHash(){const m=/^#sello-(\d{3})-([A-Za-z0-9]{6})$/.exec(location.hash);if(!m)return;const id=m[1],c=m[2].toUpperCase(),p=byId[id];if(!p||!HASH[id])return;
+  let ok=false;try{ok=(await sha('cbi:'+id+':'+c))===HASH[id]}catch(e){}
+  const before=GOALS.filter(gl=>gl.ids().every(i=>ver.has(i))).length,was=ver.has(id);
+  if(ok){ver.add(id);seen.add(id);afterStamp();const after=GOALS.filter(gl=>gl.ids().every(i=>ver.has(i))).length;
+    toast(was?esc(L('Ya tenías sellado ','You already stamped ')+p.n+'.'):`<b>+${10+(after-before)*50} ${L('puntos','points')}</b> · ${esc(L('Visita sellada en ','Visit stamped at ')+p.n)}${after>before?'<br>'+esc(L('¡Desbloqueaste un certificado!','You unlocked a certificate!')):''}`)}
+  else toast(esc(L('Este QR no es válido. Pide ayuda en la barra.','This QR isn’t valid. Ask at the bar.')));
+  location.hash='pasaporte'}
+window.addEventListener('hashchange',fromHash);
+function renderPassport(){
+  const n=tap.filter(p=>got(p.id)).length,tot=tap.length,left=tot-n;
+  $('bkCode').textContent=bkEncode();$('ppN').textContent=n;$('ptsN').textContent=points();$('ppOf').textContent=L('de '+tot+' sellos','of '+tot+' stamps');
+  $('arc').setAttribute('stroke-dasharray',(n/tot*326.7).toFixed(1)+' 400');
+  const done=REG.filter(g=>tap.filter(p=>p.g===g).every(p=>got(p.id))).map(rn);
+  $('badge').textContent=n===tot?L('¡Embajador de la Cerveza Artesanal Boricua! Recorriste toda la isla.','Puerto Rican Craft Beer Ambassador! You’ve covered the whole island.'):n===0?L('Tu primer sello te espera.','Your first stamp is waiting.'):done.length?L('Región completa: '+done.join(', ')+'. Te faltan '+left+'.','Region complete: '+done.join(', ')+'. '+left+' to go.'):L('Vas bien. Te faltan '+left+' taprooms.','Nice going. '+left+' taprooms to go.');
+  $('regions').innerHTML=REG.map(g=>{const ps=tap.filter(p=>p.g===g);return`<div class="region"><h3>${esc(rn(g))} · ${ps.filter(p=>got(p.id)).length} ${L('de','of')} ${ps.length}</h3><div class="stampgrid">${ps.map(p=>`<button class="st${got(p.id)?' v':seen.has(p.id)?' s':''}" data-stamp="${p.id}" aria-pressed="${got(p.id)}"><i>${got(p.id)?'✓':p.k}</i>${esc(p.n)}</button>`).join('')}</div></div>`}).join('');
+  $('certs').innerHTML=GOALS.map((gl,gi)=>{const ids=gl.ids(),have=ids.filter(got).length,on=have===ids.length;return`<div class="cert${on?' on '+gl.c:''}"><small>${on?L('Desbloqueado','Unlocked'):L('Te faltan ','')+(ids.length-have)+L('',' to go')}</small><b>${esc(L(...gl.n))}</b><div class="dots">${ids.map(i=>`<i class="${got(i)?'f':''}"></i>`).join('')}</div><span class="perk">${have} ${L('de','of')} ${ids.length} ${QR?L('sellos verificados','verified stamps'):L('sellos','stamps')}</span>${on?`<button class="dl" type="button" data-seal="${gi}">${L('Descargar para Instagram','Download for Instagram')}</button>`:''}</div>`}).join('');
+}
+$('regions').addEventListener('click',e=>{const s=e.target.closest('[data-stamp]');if(s)toggleStamp(s.dataset.stamp)});
+const B32='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',BIDS=T.map(r=>r[0]).sort();
+function bkSum(d){let c=0;[...d].forEach((ch,i)=>{c=(c+B32.indexOf(ch)*(i+1))%32});return B32[c]}
+function bkEncode(){let v=0n;BIDS.forEach((id,i)=>{if(got(id))v|=1n<<BigInt(i)});const n=Math.ceil(BIDS.length/5);let s='';for(let i=0;i<n;i++){s=B32[Number(v&31n)]+s;v>>=5n}s+=bkSum(s);return s.slice(0,3)+'-'+s.slice(3)}
+function bkDecode(code){const s=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(s.length<2||[...s].some(ch=>B32.indexOf(ch)<0))return null;const d=s.slice(0,-1);if(bkSum(d)!==s.slice(-1))return null;let v=0n;for(const ch of d)v=(v<<5n)|BigInt(B32.indexOf(ch));return BIDS.filter((id,i)=>((v>>BigInt(i))&1n)===1n)}
+$('bkCopy').addEventListener('click',async()=>{const c=bkEncode();try{await navigator.clipboard.writeText(c);$('bkMsg').textContent=L('Copiado: ','Copied: ')+c+L('. Guárdalo en tus notas.','. Save it in your notes.')}catch(e){$('bkMsg').textContent=L('Anota este código en tus notas: ','Write this code down in your notes: ')+c}});
+$('bkGo').addEventListener('click',()=>{const ids=bkDecode($('bkIn').value);if(!ids){$('bkMsg').textContent=L('Ese código no es válido. Revísalo letra por letra.','That code isn’t valid. Check it letter by letter.');return}ids.forEach(id=>hon.add(id));afterStamp();$('bkIn').value='';$('bkMsg').textContent=L('¡Listo! Recuperaste '+ids.length+' sellos.','Done! You restored '+ids.length+' stamps.')});
+
+const SEAL_IC={
+oeste:[['f','M19 42L22 15H26L29 42Z'],['f','M20 9h8v5h-8z'],['f','M18.5 9L24 4L29.5 9Z'],['a','M20.4 24h7.2v4h-7.2zM19.5 33h9v4h-9z'],['s','M31 11l7-3M31 13h8M31 15l7 3M17 11l-7-3M17 13H9M17 15l-7 3'],['s','M6 44c4-2 8 2 12 0M30 44c4-2 8 2 12 0']],
+sur:[['s','M1 25L8 16L12 20L17 14M31 14L36 20L40 16L47 25',2.2],['f','M14 24h20v14H14z'],['r','M16 25h2.4v13H16zM20.6 25h2.4v13h-2.4zM25 25h2.4v13H25zM29.6 25h2.4v13h-2.4z'],['f','M12 25L24 16.5L36 25Z'],['f','M21.2 10.5h5.6v6h-5.6z'],['f','M20 11.2L24 7.6L28 11.2Z'],['a','M22.6 31.5a1.4 1.4 0 0 1 2.8 0V38h-2.8z'],['s','M3 39.5h42',2.2],['gs','M5 43c3-1.6 6 1.6 9 0s6 1.6 9 0 6 1.6 9 0 6 1.6 9 0',2.2],['s','M8 46.5c3-1.4 6 1.4 9 0s6 1.4 9 0 6 1.4 9 0',1.6]],
+central:[['f','M17 10c7-3 12 4 10 12s-9 14-15 11-4-20 5-23z'],['a','M21 13c-3 6 2 9-1 18',2.2],['f','M31 18c6-2 10 3 8 9s-7 10-11 8-3-15 3-17z'],['a','M34 20c-2 5 2 7-1 13',2],['s','M8 44h32']],
+norte:[['f','M23 3h2v5h-2z'],['f','M14 19Q24 5 34 19Z'],['f','M16 19h16v17H16z'],['a','M22.5 23h3v8h-3z'],['f','M11 36h26l-3 7H14z'],['s','M4 43h7M37 43h7']],
+este:[['f','M24 2C26.3 2 29.6 6.5 31.2 12.5C33.8 16 35 22 34.6 28.5C34 36 30.5 41.5 24 41.5C17.5 41.5 14 36 13.4 28.5C13 22 14.2 16 16.8 12.5C18.4 6.5 21.7 2 24 2Z'],['f','M15 28C9.5 27.5 5 31 5.3 36C5.7 41 10.5 45 17.5 45.5C20 45.6 21 44 20 42.2C17.3 37.5 16 33 15 28Z'],['f','M33 28C38.5 27.5 43 31 42.7 36C42.3 41 37.5 45 30.5 45.5C28 45.6 27 44 28 42.2C30.7 37.5 32 33 33 28Z'],['s','M16.5 16C13 17.5 10.5 20.5 9.5 23.5C9 20 9 15.5 9.3 11.5M31.5 16C35 17.5 37.5 20.5 38.5 23.5C39 20 39 15.5 38.7 11.5',3],['s','M9.3 11.6L3.6 10.6M9.3 11.6L4.2 6.2M9.3 11.6L7.6 3.2M9.3 11.6L11.4 4.4M38.7 11.6L44.4 10.6M38.7 11.6L43.8 6.2M38.7 11.6L40.4 3.2M38.7 11.6L36.6 4.4',1.7],['s','M8.6 42.6L2.2 36M8.6 42.6L1.9 40.4M8.6 42.6L2.9 44.2M8.6 42.6L5.4 46.6M8.6 42.6L9.2 46.9M39.4 42.6L45.8 36M39.4 42.6L46.1 40.4M39.4 42.6L45.1 44.2M39.4 42.6L42.6 46.6M39.4 42.6L38.8 46.9',1.6],['f','M2.00 10.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM2.60 6.2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM6.00 3.2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM9.80 4.4a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM42.80 10.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM42.20 6.2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM38.80 3.2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM35.00 4.4a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM0.85 36a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0zM0.55 40.4a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0zM1.55 44.2a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0zM4.05 46.6a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0zM7.85 46.9a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0zM44.45 36a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0zM44.75 40.4a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0zM43.75 44.2a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0zM41.25 46.6a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0zM37.45 46.9a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0 -2.7 0z'],['a','M18.55 9.5a1.45 1.45 0 1 0 2.9 0a1.45 1.45 0 1 0 -2.9 0zM26.55 9.5a1.45 1.45 0 1 0 2.9 0a1.45 1.45 0 1 0 -2.9 0z']],
+atardecer:[['g','M10 31a14 14 0 0 1 28 0Z'],['s','M24 7v5M12 12l3 3M36 12l-3 3M5 23h4M39 23h4'],['s','M4 31h40'],['s','M8 37c4-2 8 2 12 0s8 2 12 0 6 0 8-1M12 43c4-2 8 2 12 0s8 2 12 0']],
+tren:[['f','M13 6h22a5 5 0 0 1 5 5v23a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V11a5 5 0 0 1 5-5z'],['a','M12 11h24v11H12z'],['a','M13 27a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5zM35 27a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5zM19 28h10v3H19z'],['s','M15 38l-5 7M33 38l5 7M12 43h24']],
+montana:[['f','M2 42L17 15L25 27L31 19L46 42Z'],['a','M17 15L21.5 23L19 22L17 25L15 22L12.6 23Z'],['g','M35 5a5 5 0 1 1 0 10a5 5 0 1 1 0-10z']],
+amb:[['f','M24 3l6.2 12.6 13.9 2-10 9.8 2.4 13.8L24 34.7 11.5 41.2l2.4-13.8-10-9.8 13.9-2z']]};
+function sealIcon(x,k,ink,acc,gold){(SEAL_IC[k]||[]).forEach(([t,d,w])=>{const p=new Path2D(d);if(t==='f'){x.fillStyle=ink;x.fill(p)}else if(t==='a'){if(w){x.strokeStyle=acc;x.lineWidth=w;x.lineCap='round';x.stroke(p)}else{x.fillStyle=acc;x.fill(p)}}else if(t==='g'){x.fillStyle=gold;x.fill(p)}else if(t==='gs'){x.strokeStyle=gold;x.lineWidth=w;x.lineCap='round';x.stroke(p)}else if(t==='r'){x.fillStyle='#D62839';x.fill(p)}else{x.strokeStyle=ink;x.lineWidth=w||2.6;x.lineCap='round';x.lineJoin='round';x.stroke(p)}})}
+function drawCard(cv,o){
+  const W=1080,H=1350,x=cv.getContext('2d');cv.width=W;cv.height=H;
+  const PET='#0F4C5C',GOLD='#F2B134',RED='#D62839',SOFT='#CFE2E6',ZS='"Zilla Slab",Georgia,serif',PS='"Public Sans",Arial,sans-serif';
+  const amb=o.kind==='amb';
+  x.fillStyle=PET;x.fillRect(0,0,W,H);
+  // marco
+  x.strokeStyle=GOLD;x.lineWidth=6;x.strokeRect(36,36,W-72,H-72);
+  x.lineWidth=2;x.setLineDash([10,10]);x.strokeRect(54,54,W-108,H-108);x.setLineDash([]);
+  x.textAlign='center';x.textBaseline='alphabetic';
+  x.fillStyle='#fff';x.font=`700 44px ${ZS}`;x.fillText('La Isla de la Cerveza Artesanal',W/2,150);
+  x.fillStyle=SOFT;x.font=`600 28px ${PS}`;x.fillText(o.L('Pasaporte cervecero','Beer passport')+' · The Craft Beer Island Explorer',W/2,196);
+  // sello
+  const cx=W/2,cy=520,R=230;
+  x.save();x.translate(cx,cy);x.rotate(-0.08);
+  x.beginPath();x.arc(0,0,R,0,7);x.fillStyle=amb?GOLD:'#fff';x.fill();
+  x.lineWidth=10;x.strokeStyle=amb?'#fff':(o.kind==='route'?RED:GOLD);x.stroke();
+  x.beginPath();x.arc(0,0,R-34,0,7);x.lineWidth=3;x.setLineDash([12,9]);x.strokeStyle=amb?PET:RED;x.stroke();x.setLineDash([]);
+  // texto en arco
+  const arc=(t,r,top)=>{x.save();x.font=`800 30px ${PS}`;x.fillStyle=amb?PET:RED;const chars=[...t.toUpperCase()],sp=0.075*(300/r);let a=-(chars.length-1)*sp/2;
+    chars.forEach(c=>{x.save();x.rotate(top?a:-a);x.translate(0,top?-r:r);if(!top)x.rotate(0);x.fillText(c,0,top?0:20);x.restore();a+=sp});x.restore()};
+  arc(o.L('Sello cervecero','Beer stamp'),R-70,true);
+  arc('@rickycraftbier',R-70,false);
+  // jarra + icono de la meta
+  x.save();x.translate(o.icon?-62:0,-40);x.scale(3.4,3.4);x.translate(-16,-16);
+  x.fillStyle=amb?PET:GOLD;x.beginPath();x.roundRect?x.roundRect(10,12,10,14,2):x.rect(10,12,10,14);x.fill();
+  x.strokeStyle=amb?PET:GOLD;x.lineWidth=2;x.beginPath();x.moveTo(20,15);x.lineTo(22,15);x.arcTo(24,15,24,17,2);x.lineTo(24,20);x.arcTo(24,22,22,22,2);x.lineTo(20,22);x.stroke();
+  x.fillStyle=amb?'#fff':PET;[[12,10,3],[16,9,3.5],[19.5,10.5,2.5]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});
+  x.restore();
+  if(o.icon){x.save();x.translate(62,-40);x.scale(2.3,2.3);x.translate(-24,-24);sealIcon(x,o.icon,PET,amb?'#fff':(o.kind==='route'?RED:'#fff'),amb?'#fff':GOLD);x.restore()}
+  // nombre corto dentro del sello
+  x.fillStyle=PET;let fs=58;const sh=(o.short||'').toUpperCase();x.font=`700 ${fs}px ${ZS}`;while(x.measureText(sh).width>R*1.05&&fs>30){fs-=2;x.font=`700 ${fs}px ${ZS}`}
+  x.fillText(sh,0,74);
+  x.restore();
+  // texto principal
+  x.fillStyle=SOFT;x.font=`600 32px ${PS}`;x.fillText(o.L('Certifica que','This certifies that'),W/2,860);
+  x.fillStyle='#fff';let n=o.name||o.L('Tu nombre','Your name');fs=84;x.font=`700 ${fs}px ${ZS}`;while(x.measureText(n).width>W-200&&fs>40){fs-=4;x.font=`700 ${fs}px ${ZS}`}x.fillText(n,W/2,950);
+  x.strokeStyle=GOLD;x.lineWidth=3;x.beginPath();x.moveTo(240,980);x.lineTo(W-240,980);x.stroke();
+  x.fillStyle=SOFT;x.font=`600 32px ${PS}`;x.fillText(o.sub,W/2,1040);
+  x.fillStyle=GOLD;fs=54;x.font=`700 ${fs}px ${ZS}`;while(x.measureText(o.goal).width>W-180&&fs>30){fs-=2;x.font=`700 ${fs}px ${ZS}`}x.fillText(o.goal,W/2,1110);
+  x.fillStyle=SOFT;x.font=`500 28px ${PS}`;x.fillText(o.detail,W/2,1160);
+  // pie
+  x.fillStyle=GOLD;x.font=`800 34px ${PS}`;x.fillText('@rickycraftbier',W/2,1250);
+  x.fillStyle=SOFT;x.font=`500 24px ${PS}`;x.fillText(o.date,W/2,1288);
+}
+let sealG=null,cvs=null;
+function cardOpts(gl){const ids=gl.ids(),d=new Intl.DateTimeFormat(L('es-PR','en-US'),{day:'numeric',month:'long',year:'numeric'}).format(new Date());
+  return{L,kind:gl.amb?'amb':gl.route?'route':'region',icon:gl.ic,name:($('sName').value||'').trim(),short:L(...gl.s),goal:L(...gl.n),sub:gl.amb?L('completó toda la isla y es','completed the whole island and is a'):gl.route?L('completó la ruta','completed the route'):L('completó la meta','completed the goal'),detail:L(ids.length+' de '+ids.length+' taprooms sellados',ids.length+' of '+ids.length+' taprooms stamped'),date:d+' · La Isla de la Cerveza Artesanal'}}
+function drawSeal(){if(!sealG)return;cvs=cvs||document.createElement('canvas');drawCard(cvs,cardOpts(sealG));$('sImg').src=cvs.toDataURL('image/png')}
+function openSeal(gl){sealG=gl;lastFocus=document.activeElement;
+  $('sT2').textContent=gl.amb?L('¡Eres Embajador!','You’re an Ambassador!'):L('¡Nuevo sello!','New seal!');
+  $('sSub').textContent=L('Completaste ','You completed ')+L(...gl.n)+(gl.amb?L('. Recorriste toda la isla.','. You covered the whole island.'):'. +50 '+L('puntos','points'));
+  $('sNameL').textContent=L('Escribe tu nombre para el sello','Type your name for the seal');$('sName').placeholder=L('Tu nombre','Your name');
+  $('sDl').textContent=L('Descargar imagen','Download image');$('sX').textContent=L('Cerrar','Close');$('sMsg').textContent='';$('sImg').alt=L('Sello ','Seal ')+L(...gl.n);
+  try{$('sName').value=localStorage.getItem('cbi-name')||''}catch(e){}
+  $('seal').hidden=false;const im=$('sImg');im.classList.remove('pop');void im.offsetWidth;im.classList.add('pop');
+  drawSeal();try{Promise.all([document.fonts.load('700 40px "Zilla Slab"'),document.fonts.load('700 30px "Public Sans"')]).then(drawSeal,()=>{})}catch(e){}
+  setTimeout(()=>$('sName').focus(),50)}
+function closeSeal(){$('seal').hidden=true;sealG=null;lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$('sName').addEventListener('input',()=>{try{localStorage.setItem('cbi-name',$('sName').value.trim())}catch(e){}drawSeal()});
+$('sX').addEventListener('click',closeSeal);
+$('seal').addEventListener('click',e=>{if(e.target===$('seal'))closeSeal()});
+$('seal').addEventListener('keydown',e=>{if(e.key==='Escape')closeSeal()});
+$('sDl').addEventListener('click',async()=>{if(!sealG)return;drawSeal();const fn='sello-'+L(...sealG.s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-')+'.png';
+  const msg=L('Compártelo en tu historia y etiqueta a @rickycraftbier.','Share it in your story and tag @rickycraftbier.');
+  try{const blob=await new Promise(r=>cvs.toBlob(r,'image/png'));const f=new File([blob],fn,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:L('¡Completé ','I completed ')+L(...sealG.n)+' 🍺 @rickycraftbier'});$('sMsg').textContent=msg;return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{const a=document.createElement('a');a.href=cvs.toDataURL('image/png');a.download=fn;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+  $('sMsg').textContent=L('Si no se descargó, mantén el dedo sobre la imagen y escoge «Guardar». ','If it didn’t download, press and hold the image and choose “Save”. ')+msg});
+$('certs').addEventListener('click',e=>{const b=e.target.closest('[data-seal]');if(b)openSeal(GOALS[+b.dataset.seal])});
+$('copy').addEventListener('click',async()=>{const n=tap.filter(p=>got(p.id)).length;const txt=L(`Llevo ${n} de ${tap.length} taprooms de Puerto Rico en mi pasaporte de The Craft Beer Island Explorer 🍺 @rickycraftbier`,`I've visited ${n} of ${tap.length} Puerto Rico taprooms on my The Craft Beer Island Explorer passport 🍺 @rickycraftbier`);try{await navigator.clipboard.writeText(txt);$('copied').textContent=L('Copiado. Pégalo en tu historia y etiqueta a @rickycraftbier.','Copied. Paste it in your story and tag @rickycraftbier.')}catch(e){$('copied').textContent=txt}});
+$('clear').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.c){seen.clear();ver.clear();hon.clear();save();renderList();renderPassport();b.textContent=L('Borrar sellos','Clear stamps');delete b.dataset.c}else{b.dataset.c=1;b.textContent=L('Toca otra vez para borrar','Tap again to clear')}});
+const now=new Date(),dow=now.getDay();
+const wkE=new Date(now);wkE.setHours(0,0,0,0);wkE.setDate(wkE.getDate()+(((8-dow)%7)||7));
+const pd=s=>new Date(s+':00-04:00');
+const up=E.filter(e=>pd(e[7])>now).sort((a,b)=>pd(a[6])-pd(b[6]));
+const wk=up.filter(e=>pd(e[6])<wkE),nx=up.filter(e=>pd(e[6])>=wkE);
+function renderAgenda(){
+  const loc=L('es-PR','en-US'),tz='America/Puerto_Rico',f=o=>new Intl.DateTimeFormat(loc,{...o,timeZone:tz});
+  const DAY=f({weekday:'short'}),DN=f({day:'numeric'}),MON=f({month:'short'}),HR=f({hour:'numeric',minute:'2-digit'});
+  const ev=e=>{const s=pd(e[6]),allday=e[6].endsWith('T00:00');return`<div class="ev"><div class="d"><small>${DAY.format(s)}</small>${DN.format(s)}<small>${MON.format(s)}</small></div><p class="kicker">${esc(L(e[2],e[3]))} · ${allday?L('todo el día','all day'):HR.format(s)}</p><h3>${esc(L(e[0],e[1]))}</h3><p>${esc(e[4])}, ${esc(e[5])}. ${esc(L(e[8],e[9]))} <a href="${esc(e[10])}">${L('Ver anuncio','See post')}</a></p></div>`};
+  $('agNow').innerHTML=wk.length?wk.map(ev).join(''):`<p class="meta">${L('No hay eventos anunciados para esta semana.','No events announced for this week.')}</p>`;
+  $('agNext').innerHTML=nx.length?nx.map(ev).join(''):`<p class="meta">${L('La agenda nueva se publica cada semana.','A new lineup is posted every week.')}</p>`;
+  const sd=new Intl.DateTimeFormat(loc,{day:'numeric',month:'short'});
+  $('series').innerHTML=RUN.filter(r=>new Date(r[0]+'T23:59')>now).map(r=>`<div><b>${sd.format(new Date(r[0]+'T12:00'))} · ${esc(r[2])}</b>${esc(r[1])}</div>`).join('')+`<div><b>${L('Detalles','Details')}</b><a href="${RUNS}">${L('Anuncio de la temporada','Season announcement')}</a></div>`;
+}
+$('sE').textContent=wk.length;
+const RSH=[];
+function renderRoutes(){
+  $('routes').innerHTML=[1,2,0].map(ri=>{const r=ROUTES[ri];const ps=r.ids.map(i=>byId[i]);const last=ps[ps.length-1];const url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(last.r)+'&waypoints='+ps.slice(0,-1).map(p=>encodeURIComponent(p.r)).join('%7C')+(r.mode?'&travelmode='+r.mode:'');RSH[ri]={url,names:ps.map(p=>p.n)};return`<div class="route"><h3>${esc(L(...r.n))}</h3><p class="meta">${esc(L(...r.m))}</p><ol class="stops">${ps.map((p,i)=>`<li data-n="${p.k}">${esc(p.n)}<small>${esc(p.t)} · ${esc(L(...r.sub[i]))}</small></li>`).join('')}</ol><div class="pl-acts" style="margin-top:auto"><a class="btn gold" href="${url}">${L('Abrir ruta en Google Maps','Open route in Google Maps')}</a><button class="btn" type="button" data-rshare="${ri}">${L('📤 Compartir','📤 Share')}</button></div><div class="shr" id="shr-r${ri}" hidden></div>${r.mode?`<a class="note" href="https://ati.pr.gov/transportacion-urbana">${L('Horarios del Tren Urbano · ATI','Tren Urbano schedules · ATI')}</a>`:''}</div>`}).join('');
+}
+function renderScene(){
+  const it=a=>`<div class="it"><b>${a[2]?`<a href="${esc(a[2])}">${esc(a[0])}</a>`:esc(a[0])}</b><span>${esc(L(...a[1]))}</span></div>`;
+  $('scNew').innerHTML=NEWS.new.map(it).join('');$('scSoon').innerHTML=NEWS.soon.map(it).join('');$('scNo').innerHTML=NEWS.no.map(it).join('');$('scGone').innerHTML=NEWS.gone.map(it).join('');
+}
+const ICON={micro:'<rect x="6" y="16" width="8" height="24" rx="3"/><path d="M8 16v-5h4v5"/><rect x="18" y="18" width="11" height="22" rx="5.5"/><rect x="33" y="10" width="10" height="30" rx="5"/><path d="M4 40h41"/>',dist:'<rect x="3" y="12" width="27" height="20" rx="2"/><path d="M30 18h8l7 7v7H30z"/><circle cx="13" cy="35" r="4"/><circle cx="37" cy="35" r="4"/>',clubs:'<circle cx="13" cy="18" r="4.5"/><circle cx="35" cy="18" r="4.5"/><circle cx="24" cy="14" r="5"/><path d="M4 38c0-6 4-11 9-11M44 38c0-6-4-11-9-11M14 41c0-9 4-16 10-16s10 7 10 16"/>',pod:'<rect x="17" y="5" width="14" height="23" rx="7"/><path d="M10 22a14 14 0 0 0 28 0M24 36v6M17 42h14"/>',edu:'<path d="M17 9h14l-2 31H19z"/><path d="M17.5 16h13"/><path d="M9 16c-3 9-1 18 6 23M39 16c3 9 1 18-6 23"/>',fest:'<path d="M7 16h12l-1.5 23h-9z"/><path d="M29 16h12l-1.5 23h-9z"/><path d="M7.5 22h11M29.5 22h11M20 6l2 5M24 4v6M28 6l-2 5"/>',tap:'<path d="M5 18l4-9h30l4 9z"/><path d="M8 18v22h32V18"/><rect x="12" y="24" width="12" height="9"/><path d="M29 40V26h7v14"/>',cons:'<circle cx="12" cy="21" r="4"/><circle cx="24" cy="19" r="4"/><circle cx="36" cy="21" r="4"/><path d="M4 41c0-7 3-12 8-12M44 41c0-7-3-12-8-12M16 41c0-8 3-14 8-14s8 6 8 14"/><path d="M34 5h7l-1 8h-5z"/>'};
+const icon=k=>`<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+const IGI='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+const ECO=[
+{k:'micro',p:[50,12],n:['Microcervecerías','Microbreweries'],d:['Innovan, crean y representan nuestra isla. Muchas hacen la cerveza en el mismo lugar donde la sirven.','They innovate, create and represent our island. Many brew right where they pour.'],b:['Ver las que hacen la cerveza ahí mismo','See the ones that brew on site','#mapa','brew']},
+{k:'dist',p:[76.87,23.13],n:['Distribuidores','Distributors'],d:['Conectan a los productores con barras, restaurantes y tiendas. Su trabajo incluye transportar la cerveza y conservar su calidad hasta la entrega.','They connect brewers with bars, restaurants and shops, moving the beer and keeping its quality intact all the way to delivery.'],h:['craftbeerpr','labodegademendez','maveincpr','respectthecraftbeer','salitrecraftbeer','tomapr','vsuarezcompany']},
+{k:'clubs',p:[88,50],n:['Clubs de homebrewing','Homebrewing clubs'],d:['Quienes elaboran cerveza en casa comparten recetas, prueban lotes y aprenden a reconocer cómo cambia una cerveza con cada decisión de elaboración.','Homebrewers share recipes, taste each other’s batches and learn to recognize how every brewing decision changes a beer.'],h:['homebrewerspr']},
+{k:'pod',p:[76.87,76.87],n:['Podcasts y medios','Podcasts & media'],d:['Educan, informan y promueven la cultura cervecera.','They educate, inform and promote beer culture.'],h:['jevascerveceras','craftbeergeneration'],b:['Más podcasts recomendados','More recommended podcasts','#ricky']},
+{k:'edu',p:[50,88],n:['Educadores, jueces y profesionales','Educators, judges & professionals'],d:['Enseñan a catar, evaluar y servir cerveza. En una competencia, los jueces describen lo que perciben y ofrecen comentarios a quienes elaboraron cada muestra.','They teach how to taste, evaluate and serve beer. At a competition, judges describe what they perceive and give feedback to whoever brewed each entry.'],h:['edufontanez','ramonesbrew','ortiz_ian_','rickycraftbier']},
+{k:'fest',p:[23.13,76.87],n:['Festivales y eventos','Festivals & events'],d:['Crean experiencias, conexiones y comunidad. Sigue la agenda cervecera de la isla.','They create experiences, connections and community. Follow the island’s beer calendar.'],h:['ciudad_cerveza','laagendadeltap_pr','prbreweryrun','puertoricobeerweek'],b:['Ver la agenda de esta semana','See this week’s lineup','#agenda']},
+{k:'tap',p:[12,50],n:['Taprooms y retail','Taprooms & retail'],d:['En un taproom se puede conocer la cerveza de la casa de primera mano. Las tiendas especializadas acercan selecciones de distintos productores al público.','A taproom lets you get to know a brewery’s beer first-hand. Specialty shops bring selections from many producers to the public.'],h:['00795brewing','100x35beerboutiquepr','404coffeeandbeers','adredecayey','aibonitobeer','al_lado_bar','almibarcoffeebeergallery','beerboxpr','beermehome','beersandflowersaibonito','beertherapypr','blackboxbeergarden','bondingbar','casabavaria.pr','dylansbiergartenhatillo','elartesanorestaurant','el_nido_pr','gulfbypass_station','gulfxpressmayaguez','hostosbeergardenpr','islacueva','larevueltaguaynabo','larevueltapr','latabernalupulo','oktoberfestaguadilla','pepos1227','pigs_beergarden','spot1240','tabernaboricua'],m:true},
+{k:'cons',p:[23.13,23.13],n:['Consumidores','Beer lovers'],d:['Apoyan, disfrutan y valoran lo local. Cada visita a un taproom suma a tu pasaporte cervecero.','They support, enjoy and value what’s local. Every taproom visit adds to your beer passport.'],b:['Abrir mi pasaporte','Open my passport','#pasaporte']}
+];
+const TR=[
+["00795 Brewing","Juana Díaz","37 Calle F Degetau",18.0534268,-66.5054702,"00795brewing","ChIJS6AMkxTTHIwRhfr1-HBxFFA"],
+["100x35 Beer Boutique","San Juan","89 Av. de Diego, Villas de San Francisco Plaza I",18.3827744,-66.0740041,"100x35beerboutiquepr","ChIJk3TEYkFoA4wRtlizD6ditAI"],
+["404 Coffee & Beers","Caguas","59 Av. José Gautier Benítez, El Pueblito",18.2290533,-66.035852,"404coffeeandbeers","ChIJA5UF4BFbA4wRyww67ZR7vfM"],
+["Adrede Taberna Cervecera","Cayey","18 C. Heraclio Mendoza",18.1124079,-66.1655098,"adredecayey","ChIJCxxLyXlJA4wRVBd9x6yXt10"],
+["Aibonito Beer Garden","Aibonito","Pueblo de Aibonito",18.1396738,-66.2658383,"aibonitobeer","ChIJ79jhZEE2A4wRMvue24vqJ10"],
+["Al Lado","Arecibo","65 C. Gonzalo Marín",18.4719477,-66.7148227,"al_lado_bar","ChIJc68CuATnAowR1v_Y5CZWGMY"],
+["Almíbar Coffee & Beer Gallery","Vega Baja","32 C. José Julián Acosta",18.4443849,-66.3859306,"almibarcoffeebeergallery","ChIJGTuAKhEXA4wRGTDwJzouNS8"],
+["The Beer Box","Aguadilla","PR-110 km 31.6, Aguacate",18.505988,-67.1101684,"beerboxpr","ChIJi_rMST2WAowRLsApf-JhHps"],
+["Beer Me Home","Bayamón","Estación del Tren Urbano de Bayamón, Suite 104A",18.4003567,-66.153862,"beermehome","ChIJZQLsASBrA4wRy-fuVKKZmJ8"],
+["Beers and Flowers","Aibonito","201 Ave. San José",18.1383808,-66.2713433,"beersandflowersaibonito","ChIJCX70CwA3A4wRxgPJ364shMQ"],
+["Beer Therapy","Guaynabo","11 Av. Esmeralda, Local 3",18.3722662,-66.1056316,"beertherapypr","ChIJt8rHt8hpA4wRWuBx8WJRYy0"],
+["El BlackBox Beer Garden & Bar","San Juan","296 Marginal Kennedy, C. Acacia",18.4215223,-66.0988934,"blackboxbeergarden","ChIJoTPDVnlpA4wRwhldsB8z2Uc"],
+["Bonding Food & Beer Garden · Canóvanas","Canóvanas","PR-185 km 4.5, Campo Rico",18.3437855,-65.89382,"bondingbar","ChIJIdym_KdhA4wR_ozG0c-mNVU"],
+["Bonding Food & Beer Garden · Carolina","Carolina","Carr. 3 km 10.7, Carolina Industrial Park",18.3760454,-65.9562345,"bondingbar","ChIJ3Qh5eQFnA4wRxZDjUYmB9oo"],
+["Casa Bavaria","Morovis","Carr. 155 km 38.3",18.2838914,-66.4009522,"casabavaria.pr","ChIJDzYgphU7A4wRxqDh1lXGtqE"],
+["Dylans Biergarten","Hatillo","Carr. 492 km 1.1, Bo. Corcovado",18.4522771,-66.7880455,"dylansbiergartenhatillo","ChIJA1wRlv3nAowRZwkC4iGP-28"],
+["El Artesano Restaurant & Craft","Caguas","Del Río Shopping Center, Valle Tolima",18.2392997,-66.0504543,"elartesanorestaurant","ChIJF_0CFqFFA4wRVSYn0a5r5g4"],
+["El Nido","Bayamón","37 Calle de Barbosa",18.3988066,-66.1542743,"el_nido_pr","ChIJ6wxOpjpqA4wRnMzK3JCLGm0"],
+["Gulf Bypass","Ponce","Calle Marginal",17.9989062,-66.5988623,"gulfbypass_station","ChIJtxf-eevVHIwRWzEJj5RnhSo"],
+["Gulf Xpress Mayagüez","Mayagüez","Al lado de Gapos",18.2236299,-67.1578309,"gulfxpressmayaguez","ChIJafsNlSayAowR2OQu9RiD7LU"],
+["Isla Cueva","Lajas","Carr. 304 km 3.2, La Parguera",17.9739084,-67.0488972,"islacueva","ChIJpTTa0PVIHYwRXjMFgLRuXBA"],
+["La Revuelta · Guaynabo","Guaynabo","Marginal, Av. Los Filtros",18.3780292,-66.1356278,"larevueltaguaynabo","ChIJKWCK-qRpA4wRP0qaJtPmoo4"],
+["La Revuelta · Caguas","Caguas","Caguas Food Park, Av. Bairoa",18.2587277,-66.0384013,"larevueltapr","ChIJg0ACAulbA4wRCIacQRwrzBc"],
+["La Taberna Lúpulo","Viejo San Juan","151 C. de San Sebastián",18.4674521,-66.1172964,"latabernalupulo","ChIJd3FUtsBuA4wRMOFY7bSlplE"],
+["Oktoberfest Beer House & Restaurant","Aguadilla","PR-110 km 9.2",18.4995082,-67.0985628,"oktoberfestaguadilla","ChIJr7fx0SKWAowRHzuy7gVOU_o"],
+["Pepo's1227 Beer Garden","Fajardo","Carr. 987 km 5.0, Las Croabas",18.3650889,-65.6353289,"pepos1227","ChIJMTbcapSXBIwRpDRqNotE_GU"],
+["PIGS Beer Garden","Manatí","25 Altos, Paseo del Atenas",18.4282406,-66.4940479,"pigs_beergarden","ChIJtZRhFuwZA4wRgbYRD7ZTqto"],
+["Spot 1240","Humacao","Humacao Pueblo",18.1451305,-65.8130431,"spot1240","ChIJwVciPNanBIwRmUlk73RbHDg"],
+["Taberna Boricua","San Juan","418 C. Agüeybaná",18.4191615,-66.057433,"tabernaboricua","ChIJ55S2CJhoA4wRQKYN1oG6zE8"]];
+const trPts=TR.map((r,i)=>{const [x,y]=P(r[3],r[4]);return{i,x,y}});
+for(let it=0;it<80;it++)for(let i=0;i<trPts.length;i++)for(let j=i+1;j<trPts.length;j++){const a=trPts[i],b=trPts[j];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;if(d<22){const m=(22-d)/2/d;a.x-=dx*m;a.y-=dy*m;b.x+=dx*m;b.y+=dy*m}}
+let trI=-1;
+const gmP=r=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r[0]+', '+r[1]+', Puerto Rico')+'&query_place_id='+r[6];
+const trHTML=()=>`<div class="trwrap"><div class="trmap"><svg viewBox="20 45 960 310" role="group" aria-label="${esc(L('Mapa de taprooms y tiendas','Map of taprooms and shops'))}"><use href="#prland" style="fill:var(--land);stroke:#7fb3bf;stroke-width:1.2"/><g id="trPins"></g></svg></div><div><label class="meta" for="trSel">${esc(L('Escoge un lugar','Pick a spot'))}</label><select id="trSel" class="search"><option value="">${esc(L('Todos los lugares ('+TR.length+')','All spots ('+TR.length+')'))}</option>${TR.map((r,i)=>[r,i]).sort((a,b)=>a[0][0].localeCompare(b[0][0],'es',{numeric:true})).map(([r,i])=>`<option value="${i}">${esc(r[0])} · ${esc(r[1])}</option>`).join('')}</select><div class="trinfo" id="trInfo" aria-live="polite"></div></div></div>`;
+function drawTR(){const g=$('trPins');if(!g)return;g.innerHTML=trPts.map(p=>`<g class="trp${p.i===trI?' on':''}" data-tr="${p.i}" tabindex="0" role="button" aria-label="${esc(TR[p.i][0]+', '+TR[p.i][1])}"><circle class="hit" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="22"/><circle class="dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.i===trI?15:11}"/></g>`).join('');const s=$('trSel');if(s)s.value=trI<0?'':String(trI)}
+function trInfo(){const b=$('trInfo');if(!b)return;if(trI<0){b.innerHTML=`<p class="meta" style="margin:0">${esc(L('Toca un punto del mapa o escoge un lugar de la lista.','Tap a pin on the map or pick a spot from the list.'))}</p>`;return}const r=TR[trI];b.innerHTML=`<b>${esc(r[0])}</b><span class="meta">${esc(r[1])} · ${esc(r[2])}</span><div class="tracts"><a class="btn gold" href="${gmP(r)}" target="_blank" rel="noopener">${esc(L('Abrir en Google Maps','Open in Google Maps'))}</a><a class="btn" href="${ig(r[5])}" target="_blank" rel="noopener">${IGI}@${esc(r[5])}</a></div>`}
+const trPick=i=>{trI=i;drawTR();trInfo()};
+function renderEco(){
+  $('ecoBan').innerHTML=`<div class="t"><small>The Craft Beer</small>Island</div><div class="s">${L('Un ecosistema que <b>crea</b>, conecta y <b>hace crecer</b> la cerveza artesanal.','An ecosystem that <b>creates</b>, connects and <b>grows</b> craft beer.')}</div>`;
+  $('ecoNodes').innerHTML=ECO.map(e=>`<a class="eco-node" href="#eco-${e.k}" style="--x:${e.p[0]}%;--y:${e.p[1]}%"><i>${icon(e.k)}</i><span>${esc(L(...e.n))}</span></a>`).join('');
+  $('ecoCards').innerHTML=ECO.map(e=>`<article class="eco-card${e.h&&e.h.length>10?' wide':''}" id="eco-${e.k}"><h3>${icon(e.k)}${esc(L(...e.n))}</h3><p>${esc(L(...e.d))}</p>${e.m?trHTML():''}${e.h?`<p class="hcount">Instagram · ${e.h.length}</p><div class="handles">${[...e.h].sort((a,b)=>a.localeCompare(b,'es',{numeric:true})).map(h=>`<a href="${ig(h)}" target="_blank" rel="noopener" title="@${esc(h)}">${IGI}<span>@${esc(h)}</span></a>`).join('')}</div>`:''}${e.b?`<a class="btn gold" href="${e.b[2]}"${e.b[2].startsWith('http')?' target="_blank" rel="noopener"':''}${e.b[3]?` data-ecof="${e.b[3]}"`:''}>${esc(L(e.b[0],e.b[1]))}</a>`:''}</article>`).join('');
+  if($('trPins')){drawTR();trInfo()}
+  $('ecoMotto').innerHTML=L('Una isla. <span>Una comunidad.</span> Un movimiento.','One island. <span>One community.</span> One movement.');
+}
+$('eco').addEventListener('click',e=>{const t=e.target.closest('[data-tr]');if(t)trPick(+t.dataset.tr)});
+$('eco').addEventListener('keydown',e=>{const t=e.target.closest('[data-tr]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();trPick(+t.dataset.tr);const n=$('eco').querySelector(`[data-tr="${trI}"]`);n&&n.focus()}});
+$('eco').addEventListener('change',e=>{if(e.target.id==='trSel')trPick(e.target.value===''?-1:+e.target.value)});
+$('eco').addEventListener('click',e=>{const a=e.target.closest('[data-ecof]');if(a&&a.dataset.ecof==='brew'){st.brew=true;$('fBrew').setAttribute('aria-pressed','true');renderList()}});
+{const nav=document.querySelector('.nav'),navw=document.querySelector('.navw');
+  const navUp=()=>navw.classList.toggle('more',nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4);
+  nav.addEventListener('scroll',navUp,{passive:true});addEventListener('resize',navUp);document.querySelector('.lang').addEventListener('click',()=>setTimeout(navUp,60));navUp();
+  document.querySelector('.navmore').addEventListener('click',()=>nav.scrollBy({left:nav.clientWidth*.7,behavior:'smooth'}));
+  setTimeout(()=>{navUp();if(navw.classList.contains('more')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){nav.scrollBy({left:70,behavior:'smooth'});setTimeout(()=>nav.scrollBy({left:-70,behavior:'smooth'}),700)}},1200)}
+const hdr=document.querySelector('.top'),setHH=()=>document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px');setHH();try{new ResizeObserver(setHH).observe(hdr)}catch(e){addEventListener('resize',setHH)}
+const pl={z:'Toda la isla',n:3,food:false,todo:false,from:null,extra:[]};
+let plShare=null;
+const addHtml=ps=>ps.length>=10?'':`<div class="pl-add"><label class="pl-lab" for="plAdd">${esc(L('➕ Añade otra cervecería a tu ruta','➕ Add another brewery to your route'))}</label><select id="plAdd" class="search"><option value="">${esc(L('Escoge del listado','Pick from the list'))}</option>${tap.filter(p=>!ps.includes(p)).sort((a,b)=>a.n.localeCompare(b.n,'es')).map(p=>`<option value="${p.id}">${esc(p.n)} · ${esc(p.t)}</option>`).join('')}</select></div>`;
+async function shareRoute(key,data){const box=$('shr-'+key);if(!box||!data)return;const txt=L('Mi ruta cervecera','My beer route')+': '+data.names.join(' → ')+' 🍺 The Craft Beer Island Explorer @rickycraftbier';
+  try{if(navigator.share){await navigator.share({title:L('Ruta cervecera','Beer route'),text:txt,url:data.url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const full=txt+'\n'+data.url;box.hidden=false;box._full=full;box.innerHTML=`<p class="pl-lab">${esc(L('Comparte tu ruta por:','Share your route via:'))}</p><div class="shg"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(full)}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn" href="sms:&body=${encodeURIComponent(full)}" target="_blank">✉️ ${esc(L('Mensajes','Messages'))}</a><a class="btn" href="mailto:?subject=${encodeURIComponent(L('Ruta cervecera','Beer route'))}&body=${encodeURIComponent(full)}" target="_blank">📧 Email</a><button class="btn" type="button" data-copyroute="${esc(key)}">🔗 ${esc(L('Copiar enlace','Copy link'))}</button></div><p class="meta">${esc(L('Para Instagram u otras apps: copia el enlace y pégalo allí.','For Instagram or other apps: copy the link and paste it there.'))}</p><input class="search" readonly value="${esc(data.url)}" aria-label="${esc(L('Enlace de la ruta','Route link'))}" hidden>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copyroute]');if(!b)return;const box=$('shr-'+b.dataset.copyroute);const full=box&&box._full;if(!full)return;try{await navigator.clipboard.writeText(full);b.textContent='✓ '+L('Copiado','Copied')}catch(err){const i=box.querySelector('input');i.hidden=false;i.focus();i.select();b.textContent=L('Copia el enlace de abajo','Copy the link below')}});
+const hav=(a,b,c,d)=>{const t=v=>v*R,h=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const dist=km=>lang==='en'?(km*.621371).toFixed(km<16?1:0)+' mi':(km<10?km.toFixed(1):Math.round(km))+' km';
+const gdir=(ps,origin)=>'https://www.google.com/maps/dir/?api=1'+(origin?'&origin='+encodeURIComponent(origin):'')+'&destination='+encodeURIComponent(ps[ps.length-1].r)+(ps.length>1?'&waypoints='+ps.slice(0,-1).map(p=>encodeURIComponent(p.r)).join('%7C'):'');
+// GEO=true muestra «📍 Usar mi ubicación» (en el dominio propio sí funciona).
+const GEO=true;if(!GEO)$('plGeo').hidden=true;
+try{if(document.featurePolicy&&!document.featurePolicy.allowsFeature('geolocation'))$('plGeo').hidden=true}catch(e){}
+const PUEBLOS={'Adjuntas':[18.163,-66.722],'Aguada':[18.379,-67.188],'Aguadilla':[18.427,-67.154],'Aguas Buenas':[18.257,-66.103],'Aibonito':[18.140,-66.266],'Añasco':[18.283,-67.140],'Arecibo':[18.472,-66.716],'Arroyo':[17.966,-66.061],'Barceloneta':[18.451,-66.539],'Barranquitas':[18.186,-66.306],'Bayamón':[18.399,-66.156],'Cabo Rojo':[18.087,-67.146],'Caguas':[18.234,-66.035],'Camuy':[18.484,-66.845],'Canóvanas':[18.379,-65.901],'Carolina':[18.381,-65.957],'Cataño':[18.441,-66.118],'Cayey':[18.112,-66.166],'Ceiba':[18.264,-65.648],'Ciales':[18.336,-66.469],'Cidra':[18.176,-66.161],'Coamo':[18.080,-66.358],'Comerío':[18.219,-66.226],'Corozal':[18.341,-66.317],'Culebra':[18.303,-65.301],'Dorado':[18.459,-66.268],'Fajardo':[18.326,-65.652],'Florida':[18.363,-66.567],'Guánica':[17.972,-66.908],'Guayama':[17.984,-66.114],'Guayanilla':[18.019,-66.792],'Guaynabo':[18.357,-66.111],'Gurabo':[18.254,-65.973],'Hatillo':[18.486,-66.825],'Hormigueros':[18.140,-67.127],'Humacao':[18.150,-65.827],'Isabela':[18.501,-67.024],'Jayuya':[18.219,-66.592],'Juana Díaz':[18.053,-66.507],'Juncos':[18.228,-65.921],'Lajas':[18.050,-67.059],'Lares':[18.295,-66.878],'Las Marías':[18.251,-66.992],'Las Piedras':[18.183,-65.866],'Loíza':[18.432,-65.880],'Luquillo':[18.373,-65.717],'Manatí':[18.427,-66.492],'Maricao':[18.181,-66.980],'Maunabo':[18.007,-65.899],'Mayagüez':[18.201,-67.140],'Moca':[18.395,-67.113],'Morovis':[18.326,-66.407],'Naguabo':[18.212,-65.735],'Naranjito':[18.301,-66.245],'Orocovis':[18.227,-66.391],'Patillas':[18.006,-66.016],'Peñuelas':[18.056,-66.722],'Ponce':[18.011,-66.614],'Quebradillas':[18.474,-66.939],'Rincón':[18.340,-67.250],'Río Grande':[18.380,-65.831],'Sabana Grande':[18.078,-66.961],'Salinas':[17.977,-66.298],'San Germán':[18.081,-67.045],'San Juan':[18.466,-66.106],'San Lorenzo':[18.190,-65.961],'San Sebastián':[18.337,-66.990],'Santa Isabel':[17.966,-66.405],'Toa Alta':[18.388,-66.248],'Toa Baja':[18.444,-66.255],'Trujillo Alto':[18.355,-66.007],'Utuado':[18.266,-66.701],'Vega Alta':[18.412,-66.331],'Vega Baja':[18.444,-66.387],'Vieques':[18.126,-65.440],'Villalba':[18.127,-66.492],'Yabucoa':[18.050,-65.879],'Yauco':[18.035,-66.850]};
+const TOWNS=Object.keys(PUEBLOS).sort((a,b)=>a.localeCompare(b,'es'));
+function renderPlan(){
+  $('plZone').innerHTML=ZONES.map(z=>`<button type="button" class="chip" data-pz="${esc(z)}" aria-pressed="${z===pl.z}">${esc(rn(z))}</button>`).join('');
+  $('plN').innerHTML=[2,3,4,5,6,7,8].map(n=>`<button type="button" class="chip" data-pn="${n}" aria-pressed="${n===pl.n}">${n}</button>`).join('');
+  const cur=$('plTown').value;
+  $('plTown').innerHTML=`<option value="">${esc(L('Escoge el pueblo donde estás','Pick the town you’re in'))}</option>`+TOWNS.map(t=>`<option value="${esc(t)}"${t===cur?' selected':''}>${esc(t)}</option>`).join('');
+  $('plTown').setAttribute('aria-label',L('Pueblo de salida','Starting town'));
+  $('plFood').setAttribute('aria-pressed',pl.food);$('plTodo').setAttribute('aria-pressed',pl.todo);
+  $('plMsg').textContent=pl.from&&pl.from.geo?L('Usando tu ubicación.','Using your location.'):'';
+  renderPlanOut();
+}
+function renderPlanOut(){
+  const o=$('plOut');
+  if(!pl.from){o.innerHTML=`<p class="meta">${esc(L('Escoge el pueblo donde estás para ver los taprooms más cercanos.','Pick the town you’re in to see the closest taprooms.'))}</p>`;return}
+  const left=tap.filter(p=>inZone(p,pl.z)&&(!pl.food||p.f.includes('c'))&&(!pl.todo||!got(p.id)));
+  if(!left.length){o.innerHTML=`<p class="meta">${esc(L('Ningún taproom de esta zona cumple los filtros. Prueba quitando alguno.','No taprooms in this area match the filters. Try removing one.'))}</p>`;return}
+  const ps=[],legs=[];let la=pl.from.la,lo=pl.from.lo;
+  while(ps.length<pl.n&&left.length){let bi=0,bd=Infinity;left.forEach((p,i)=>{const d=hav(la,lo,p.la,p.lo);if(d<bd){bd=d;bi=i}});const p=left.splice(bi,1)[0];ps.push(p);legs.push(bd);la=p.la;lo=p.lo}
+  pl.extra=pl.extra.filter(id=>byId[id]);
+  if(pl.extra.length){const all=[...ps,...pl.extra.map(id=>byId[id]).filter(p=>!ps.includes(p))];ps.length=0;legs.length=0;la=pl.from.la;lo=pl.from.lo;while(all.length){let bi=0,bd=Infinity;all.forEach((p,i)=>{const d=hav(la,lo,p.la,p.lo);if(d<bd){bd=d;bi=i}});const p=all.splice(bi,1)[0];ps.push(p);legs.push(bd);la=p.la;lo=p.lo}}
+  const tot=legs.reduce((a,b)=>a+b,0),from=pl.from.geo?L('tu ubicación','your location'):pl.from.label;
+  const origin=pl.from.geo?pl.from.la.toFixed(5)+','+pl.from.lo.toFixed(5):'';
+  o.innerHTML=`<p class="pl-sum">${esc(L(`${ps.length} paradas desde ${from} · unos ${dist(tot)} en línea recta. Google Maps arranca desde donde estés y te da el tiempo real.`,`${ps.length} stops from ${from} · about ${dist(tot)} as the crow flies. Google Maps starts from wherever you are and gives you the real drive time.`))}</p>`+(ps.length>4?`<p class="pl-sum">${esc(L('Con más de 4 paradas, abre la ruta en la app de Google Maps: en el navegador del teléfono, Google Maps solo muestra las primeras 4.','With more than 4 stops, open the route in the Google Maps app: in a phone browser, Google Maps only shows the first 4.'))}</p>`:'')+(ps.length<pl.n?`<p class="pl-sum">${esc(L('En esta zona no hay más taprooms que cumplan los filtros.','There are no more matching taprooms in this area.'))}</p>`:'')+`<ol class="stops">${ps.map((p,i)=>`<li data-n="${p.k}">${esc(p.n)}${pl.extra.includes(p.id)?` <button type="button" class="plx" data-plx="${p.id}" aria-label="${esc(L('Quitar de la ruta','Remove from route'))}">✕</button>`:''}<small>${esc(p.t)} · ${esc(L('a '+dist(legs[i])+(i?' de la parada anterior':' de '+from),dist(legs[i])+(i?' from the previous stop':' from '+from)))}</small></li>`).join('')}</ol>${addHtml(ps)}<div class="pl-acts"><a class="btn gold" href="${gdir(ps,origin)}" target="_blank" rel="noopener">${L('Abrir ruta en Google Maps','Open route in Google Maps')}</a><button class="btn" type="button" data-share="plan">${L('📤 Compartir ruta','📤 Share route')}</button></div><div class="shr" id="shr-plan" hidden></div>`;plShare={url:gdir(ps,origin),names:ps.map(p=>p.n)};
+}
+$('plZone').addEventListener('click',e=>{const b=e.target.closest('[data-pz]');if(b){pl.z=b.dataset.pz;renderPlan()}});
+$('plN').addEventListener('click',e=>{const b=e.target.closest('[data-pn]');if(b){pl.n=+b.dataset.pn;renderPlan()}});
+[['plFood','food'],['plTodo','todo']].forEach(([id,k])=>$(id).addEventListener('click',()=>{pl[k]=!pl[k];renderPlan()}));
+$('plTown').addEventListener('change',e=>{const t=e.target.value;if(!t)pl.from=null;else{const c=PUEBLOS[t];pl.from={la:c[0],lo:c[1],label:t}}$('plMsg').textContent='';renderPlanOut()});
+$('plOut').addEventListener('change',e=>{if(e.target.id==='plAdd'&&e.target.value){pl.extra.push(e.target.value);renderPlanOut()}});
+$('plOut').addEventListener('click',e=>{const x=e.target.closest('[data-plx]');if(x){pl.extra=pl.extra.filter(i=>i!==x.dataset.plx);renderPlanOut();return}if(e.target.closest('[data-share]'))shareRoute('plan',plShare)});
+$('routes').addEventListener('click',e=>{const b=e.target.closest('[data-rshare]');if(b)shareRoute('r'+b.dataset.rshare,RSH[+b.dataset.rshare])});
+$('plGeo').addEventListener('click',()=>{const m=$('plMsg');if(!navigator.geolocation){m.textContent=L('Este navegador no comparte la ubicación. Elige un pueblo de la lista.','This browser can’t share your location. Pick a town from the list.');return}
+  m.textContent=L('Buscando tu ubicación…','Finding your location…');
+  navigator.geolocation.getCurrentPosition(pos=>{const la=pos.coords.latitude,lo=pos.coords.longitude;if(hav(la,lo,18.22,-66.5)>250){m.textContent=L('Parece que no estás en Puerto Rico. Elige un pueblo de la lista.','Looks like you’re not in Puerto Rico. Pick a town from the list.');return}pl.from={la,lo,geo:true};$('plTown').value='';m.textContent=L('Usando tu ubicación.','Using your location.');renderPlanOut()},()=>{$('plGeo').hidden=true;m.textContent=L('Este navegador no deja que la página use tu ubicación. Escoge tu pueblo: Google Maps arrancará la ruta desde donde estés.','This browser won’t let the page use your location. Pick your town: Google Maps will start the route from wherever you are.')},{timeout:10000,maximumAge:300000})});
+const ES={};document.querySelectorAll('[data-i]').forEach(el=>ES[el.dataset.i]=el.textContent);
+function setLang(l){
+  lang=l;try{localStorage.setItem('cbi-lang',l)}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;el.textContent=l==='en'?(EN[k]||ES[k]):ES[k]});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  $('q').placeholder=L('Ej. Boxlab, Ponce, Rincón','e.g. Boxlab, Ponce, Rincón');
+  document.querySelector('.nav').setAttribute('aria-label',L('Secciones','Sections'));
+  $('clear').removeAttribute('data-c');
+  renderZoom();renderList();renderPassport();renderAgenda();renderRoutes();renderScene();renderPlan();renderEco();
+}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b&&b.dataset.lang!==lang)setLang(b.dataset.lang)});
+$('sT').textContent=tap.length;$('sP').textContent=new Set(tap.map(p=>p.t)).size;
+setLang(lang);
+fromHash();
+}
+</script>
+</body>
+</html>

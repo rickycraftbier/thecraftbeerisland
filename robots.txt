@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thecraftbeerisland.com/sitemap.xml
