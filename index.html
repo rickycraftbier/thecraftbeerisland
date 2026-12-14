@@ -357,7 +357,7 @@ a{color:inherit}
 <style>
 .scene{background:var(--band);color:#fff}
 .scene .lede{color:#cfe2e6}
-.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
+.sgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:24px}
 .scol h3{font-size:22px;padding-bottom:8px;border-bottom:3px solid var(--gold);margin-bottom:10px}
 .scol.red h3{border-color:var(--red)}
 .scol.dim h3{border-color:#5d8792}
@@ -365,6 +365,7 @@ a{color:inherit}
 .it b{display:block}
 .it span{font-size:14px;color:#cfe2e6}
 .scene a{color:#fff}
+@media(max-width:1180px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:960px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.sgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -376,6 +377,7 @@ a{color:inherit}
       <div class="scol red"><h3 data-i="sc1">Abrió hace poco</h3><div id="scNew"></div></div>
       <div class="scol"><h3 data-i="sc2">En camino</h3><div id="scSoon"></div></div>
       <div class="scol"><h3 data-i="sc3">Sin taproom: búscalas en barras</h3><div id="scNo"></div></div>
+      <div class="scol"><h3 data-i="sc5">Por contrato o arrendatarias</h3><div id="scCon"></div></div>
       <div class="scol dim"><h3 data-i="sc4">En pausa o cerradas</h3><div id="scGone"></div></div>
     </div>
   </div>
@@ -528,7 +530,7 @@ qL:'Search by name or town',fFood:'Serves food',fBrew:'Brewed on site',fTodo:'Mi
 agH:'This week in the scene',agL:'Releases, festivals and live music at taprooms and local beer bars. Puerto Rico time; every event links to its announcement.',agNow:'This week',agNext:'Coming weeks',runH:'Puerto Rico Brewery Running Series · season 4',runL:'Races that finish at a brewery. Dates subject to change.',
 rtH:'Ready-to-go routes',rtL:'Build your own route of 2 to 8 stops in any area, or follow one of the recommended routes. The button opens Google Maps with every stop in order from wherever you are.',plH:'Build your route',plL:'Pick the town you’re in and we’ll line up the closest taprooms, in order. You can also limit the route to one area.',plZ:'Area',plFrom:'📍 Near me: which town are you in?',plGeo:'📍 Use my location',plN:'Stops',rtReady:'Or follow one of the recommended routes',safe:'Before you go: pick a designated driver or take the Tren Urbano. The train route needs no car; you just walk from each station.',
 ppH:'My beer passport',ppL:'When you visit a taproom, tap “I’ve been here!” to earn your stamp and 10 points. Complete a region or one of the recommended routes for a special seal and 50 more points; complete the whole island and become an Ambassador. Saved on this phone.',ptsL:'points',cH:'My certificates',cL:'Each goal completed unlocks a seal with your name that you can download and share on Instagram. Tag @rickycraftbier.',copy:'Copy my progress',bkH:'🔐 Backup code',bkL:'Save it in your notes: if your stamps ever disappear, type it here to bring them back.',bkCopy:'Copy code',bkGo:'Restore',clear:'Clear stamps',
-scH:'What’s moving in the scene',scL:'Openings, projects on the way, and breweries you can find in bars and shops even without their own taproom.',sc1:'Recently opened',sc2:'On the way',sc3:'No taproom: find them in bars',sc4:'Paused or closed',
+scH:'What’s moving in the scene',scL:'Openings, projects on the way, and breweries you can find in bars and shops even without their own taproom.',sc1:'Recently opened',sc2:'On the way',sc3:'No taproom: find them in bars',sc4:'Paused or closed',sc5:'Contract or tenant breweries',
 abH:'Made by RickyCraftBier',ab1:'Ricky has been sharing Puerto Rico’s craft beer map on Instagram since 2019. This Explorer expands the map to the whole Ecosystem and keeps users up to date on the latest news, beer releases and beer routes.',abBtn:'Follow @rickycraftbier',ab0:'William Ricky Quintana, creator of RickyCraftBier, is a Certified Cicerone®, educator and communicator of beer culture, with specialized training in sensory evaluation, beer styles, beer science and food pairing.',abM:'His mission is to educate, connect and promote beer culture, helping people discover and appreciate craft beer, with a special focus on Puerto Rico’s brewing industry.',crH:'Training and credentials',cr2:'WSET Level 2 – Spirits',cr3:'Mastering Beer & Food – Beer and food pairing',cr4:'CRBF Beer School – Expert level',cr5:'Instituto de la Cerveza – Advanced level',cr6:'Science of Beer / Science Hub – Expert level',foH:'Areas of focus',fo1:'Beer education and culture',fo2:'Sensory evaluation and beer styles',fo3:'Beer competition judge',fo4:'Designing and leading beer pairing experiences',fo5:'Promoting Puerto Rico’s brewing industry',fo6:'Creator of The Craft Beer Island Explorer',podH:'Podcasts and media Ricky recommends',pod1:'LecheCoco Productions · Puerto Rican beer scene, film and culture',pod2:'Breaking News Beer & Coffee · industry interviews',pod4:'False Bottomed Girls · Jen Blair and Rachael Hudson talk beer styles, tasting and beer education',pod4b:'Jen Blair’s style chart',pod5:'The Beer Enthusiasts · Scott Fielder and Chris Crowe break down beers, their sensory descriptors and pairings',
 bzH:'Own a brewery or a craft beer business?',bzL:'A complete listing helps people find you. Send Ricky a direct message with:',bz1:'Current hours and closed days',bz2:'A photo of the taproom',bz3:'Whether you serve food or host food trucks',bz4:'Whether kids and pets are welcome',bz5:'Your upcoming events and releases',bzBtn:'Message on Instagram',
 ft1:'Data: The Craft Beer Island Explorer · reviewed December 2026.',ft2:'Drink responsibly. Don’t drink and drive.'};
@@ -592,6 +594,7 @@ const ROUTES=[
 const NEWS={new:[['Beer Therapy',['Tapas y drinks. Apertura oficial el 12 de diciembre de 2026 en Guaynabo (11 Avenida Esmeralda, Local 3).','Tapas and drinks. Officially opened on 12 December 2026 in Guaynabo (11 Avenida Esmeralda, Local 3).'],'https://www.instagram.com/reel/Dg23BM9ik4U/'],['4 Gallos Casa Cervecera',['Soft opening el 28 de noviembre de 2026 en Río Piedras. Cerveza por contrato mientras sale su permiso de brewer; cocina con picadera.','Soft-opened on 28 November 2026 in Río Piedras. Contract-brewed beer while its brewing permit comes through; kitchen with bar snacks.'],'https://lupuloshermanos.com/noticias']],
 soon:[['Tribu Brewing',['Taproom proyectado en Adjuntas.','Taproom planned in Adjuntas.'],ig('tribubrewingco')],['Central 821',['Producción en Guánica; taproom en otra localidad.','Brewing in Guánica; taproom in another town.'],ig('central_821')]],
 no:[['REBL Brewery',['Utuado','Utuado'],ig('rebl.brewery')],['Ingeniero Microbrewery',['Manatí','Manatí'],ig('ingenieromicrobrewery')],['Snake Island Brewing',['Toa Baja · cerró su local en octubre de 2026 y sigue con otro modelo','Toa Baja · closed its taproom in October 2026 and continues under another model'],ig('snakeislandbrewing')]],
+con:[['Santurce Brewery',['San Juan · búscala en barras','San Juan · find it in bars']],['Singing Storm Beer Works',['Búscala en barras','Find it in bars'],'https://untappd.com/SingingStormBeerWorks']],
 gone:[['Cold Blood Brewery',['Quebradillas · en pausa desde julio de 2025','Quebradillas · paused since July 2025']],['Papá Rupe Brewing Co.',['Ponce · cerró en agosto de 2026','Ponce · closed in August 2026']],['Asomante Brewery',['Aibonito · cesó operaciones','Aibonito · ceased operations']]]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -807,7 +810,7 @@ function renderRoutes(){
 }
 function renderScene(){
   const it=a=>`<div class="it"><b>${a[2]?`<a href="${esc(a[2])}">${esc(a[0])}</a>`:esc(a[0])}</b><span>${esc(L(...a[1]))}</span></div>`;
-  $('scNew').innerHTML=NEWS.new.map(it).join('');$('scSoon').innerHTML=NEWS.soon.map(it).join('');$('scNo').innerHTML=NEWS.no.map(it).join('');$('scGone').innerHTML=NEWS.gone.map(it).join('');
+  $('scNew').innerHTML=NEWS.new.map(it).join('');$('scSoon').innerHTML=NEWS.soon.map(it).join('');$('scNo').innerHTML=NEWS.no.map(it).join('');$('scCon').innerHTML=NEWS.con.map(it).join('');$('scGone').innerHTML=NEWS.gone.map(it).join('');
 }
 const ICON={micro:'<rect x="6" y="16" width="8" height="24" rx="3"/><path d="M8 16v-5h4v5"/><rect x="18" y="18" width="11" height="22" rx="5.5"/><rect x="33" y="10" width="10" height="30" rx="5"/><path d="M4 40h41"/>',dist:'<rect x="3" y="12" width="27" height="20" rx="2"/><path d="M30 18h8l7 7v7H30z"/><circle cx="13" cy="35" r="4"/><circle cx="37" cy="35" r="4"/>',clubs:'<circle cx="13" cy="18" r="4.5"/><circle cx="35" cy="18" r="4.5"/><circle cx="24" cy="14" r="5"/><path d="M4 38c0-6 4-11 9-11M44 38c0-6-4-11-9-11M14 41c0-9 4-16 10-16s10 7 10 16"/>',pod:'<rect x="17" y="5" width="14" height="23" rx="7"/><path d="M10 22a14 14 0 0 0 28 0M24 36v6M17 42h14"/>',edu:'<path d="M17 9h14l-2 31H19z"/><path d="M17.5 16h13"/><path d="M9 16c-3 9-1 18 6 23M39 16c3 9 1 18-6 23"/>',fest:'<path d="M7 16h12l-1.5 23h-9z"/><path d="M29 16h12l-1.5 23h-9z"/><path d="M7.5 22h11M29.5 22h11M20 6l2 5M24 4v6M28 6l-2 5"/>',tap:'<path d="M5 18l4-9h30l4 9z"/><path d="M8 18v22h32V18"/><rect x="12" y="24" width="12" height="9"/><path d="M29 40V26h7v14"/>',cons:'<circle cx="12" cy="21" r="4"/><circle cx="24" cy="19" r="4"/><circle cx="36" cy="21" r="4"/><path d="M4 41c0-7 3-12 8-12M44 41c0-7-3-12-8-12M16 41c0-8 3-14 8-14s8 6 8 14"/><path d="M34 5h7l-1 8h-5z"/>'};
 const icon=k=>`<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
