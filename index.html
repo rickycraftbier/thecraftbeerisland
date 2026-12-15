@@ -275,6 +275,18 @@ a{color:inherit}
 .certs{margin-top:40px}
 .certs h3{font-size:26px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
+.muro{margin-top:40px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:16px}
+.mcard{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.mcard img,.mcard .mini{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#0f4c5c}
+.mcard .mini{aspect-ratio:auto;height:110px;display:grid;place-items:center;color:var(--gold);font:700 56px "Zilla Slab",serif}
+.mcard b{font:700 20px/1.15 "Zilla Slab",serif}
+.mcard .meta a{color:inherit}
+.mempty{background:var(--card);border:1.5px dashed var(--line);border-radius:18px;padding:18px;color:var(--ink)}
+.mh4{margin:28px 0 8px;font:700 20px "Zilla Slab",serif}
+.mlist{display:flex;flex-wrap:wrap;gap:10px}
+.mchip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+.mchip a{color:inherit;font-weight:700}
 .cert{border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--card);border:1.5px dashed var(--line);color:var(--ink)}
 .cert.on{border:0;background:#0f4c5c;color:#fff;box-shadow:0 10px 24px rgba(15,76,92,.22)}
 .cert.on.gold{background:var(--gold);color:#1d1300}
@@ -340,6 +352,13 @@ a{color:inherit}
       <h3 data-i="cH">Mis certificados</h3>
       <p class="lede" data-i="cL">Cada meta cumplida desbloquea un sello con tu nombre que puedes descargar y compartir en Instagram. Etiqueta a @rickycraftbier.</p>
       <div class="cgrid" id="certs"></div>
+    </div>
+    <div class="muro" id="muro">
+      <h3 data-i="mH">Muro de Embajadores</h3>
+      <p class="lede" data-i="mL">Quienes completan toda la isla, una región o una ruta. Para entrar al muro, descarga tu sello y publícalo etiquetando a @rickycraftbier.</p>
+      <div id="muroAmb" class="mgrid"></div>
+      <h4 class="mh4" data-i="mH2">Regiones y rutas completadas</h4>
+      <div id="muroOtros" class="mlist"></div>
     </div>
   </div>
 </section>
@@ -540,7 +559,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <script>
 {
 const EN={by:'The Craft Beer Island Explorer',nMap:'Map',nAg:'This week',nRt:'Routes',nPp:'Passport',nSc:'The scene',nAb:'About Ricky',nEco:'Ecosystem',ecoH:'The ecosystem',ecoL:'Tap each piece to meet who drives it in Puerto Rico.',follow:'Follow on Instagram',
-h1:'Where to drink craft beer in Puerto Rico',lede:'The interactive explorer of Puerto Rico’s craft beer: tap a pin or a region, plan your route and stamp your passport.',stT:'taprooms',stP:'towns',stE:'events this week',lgNew:'Recently opened',lgNum:'Numbers match the list',mmClose:'Close',gmap:'Open the map in Google Maps',
+h1:'Where to drink craft beer in Puerto Rico',lede:'The interactive explorer of Puerto Rico’s craft beer: tap a pin or a region, plan your route and stamp your passport.',stT:'taprooms',stP:'towns',stE:'events this week',lgNew:'Recently opened',lgNum:'Numbers match the list',mmClose:'Close',mH:'Ambassadors’ Wall',mL:'Those who complete the whole island, a region or a route. To join the wall, download your seal and post it tagging @rickycraftbier.',mH2:'Regions and routes completed',gmap:'Open the map in Google Maps',
 qL:'Search by name or town',fFood:'Serves food',fBrew:'Brewed on site',fTodo:'Missing from my passport',fAz:'Sort A–Z',reset:'Clear filters',hours:'Hours change: check each place’s social media before you go. Spot a mistake? Let us know on Instagram.',
 agH:'This week in the scene',agL:'Releases, festivals and live music at taprooms and local beer bars. Puerto Rico time; every event links to its announcement.',agNow:'This week',agNext:'Coming weeks',runH:'Puerto Rico Brewery Running Series · season 4',runL:'Races that finish at a brewery. Dates subject to change.',
 rtH:'Ready-to-go routes',rtL:'Build your own route of 2 to 8 stops in any area, or follow one of the recommended routes. The button opens Google Maps with every stop in order from wherever you are.',plH:'Build your route',plL:'Pick the town you’re in and we’ll line up the closest taprooms, in order. You can also limit the route to one area.',plZ:'Area',plFrom:'📍 Near me: which town are you in?',plGeo:'📍 Use my location',plN:'Stops',rtReady:'Or follow one of the recommended routes',safe:'Before you go: pick a designated driver or take the Tren Urbano. The train route needs no car; you just walk from each station.',
@@ -715,8 +734,18 @@ function renderPassport(){
   $('badge').textContent=n===tot?L('¡Embajador de la Cerveza Artesanal Boricua! Recorriste toda la isla.','Puerto Rican Craft Beer Ambassador! You’ve covered the whole island.'):n===0?L('Tu primer sello te espera.','Your first stamp is waiting.'):done.length?L('Región completa: '+done.join(', ')+'. Te faltan '+left+'.','Region complete: '+done.join(', ')+'. '+left+' to go.'):L('Vas bien. Te faltan '+left+' taprooms.','Nice going. '+left+' taprooms to go.');
   $('regions').innerHTML=REG.map(g=>{const ps=tap.filter(p=>p.g===g);return`<div class="region"><h3>${esc(rn(g))} · ${ps.filter(p=>got(p.id)).length} ${L('de','of')} ${ps.length}</h3><div class="stampgrid">${ps.map(p=>`<button class="st${got(p.id)?' v':seen.has(p.id)?' s':''}" data-stamp="${p.id}" aria-pressed="${got(p.id)}"><i>${got(p.id)?'✓':p.k}</i>${esc(p.n)}</button>`).join('')}</div></div>`}).join('');
   $('certs').innerHTML=GOALS.map((gl,gi)=>{const ids=gl.ids(),have=ids.filter(got).length,on=have===ids.length;return`<div class="cert${on?' on '+gl.c:''}"><small>${on?L('Desbloqueado','Unlocked'):L('Te faltan ','')+(ids.length-have)+L('',' to go')}</small><b>${esc(L(...gl.n))}</b><div class="dots">${ids.map(i=>`<i class="${got(i)?'f':''}"></i>`).join('')}</div><span class="perk">${have} ${L('de','of')} ${ids.length} ${QR?L('sellos verificados','verified stamps'):L('sellos','stamps')}</span>${on?`<button class="dl" type="button" data-seal="${gi}">${L('Descargar para Instagram','Download for Instagram')}</button>${APPLE?`<a class="dl wal" href="wallet/${gl.ic}.pkpass">${L('Añadir a Apple Wallet','Add to Apple Wallet')}</a>`:''}`:''}</div>`}).join('');
+  drawMuro();
 }
 $('regions').addEventListener('click',e=>{const s=e.target.closest('[data-stamp]');if(s)toggleStamp(s.dataset.stamp)});
+/* Muro de Embajadores: añadir una fila por persona. g = oeste, sur, central, norte, este, tren, atardecer, montana o amb. foto (opcional, con permiso) = archivo en la carpeta muro/ */
+const MURO=[
+// {n:'Nombre',ig:'usuario',g:'amb',d:'2027-01-15',fav:'Takabrú',foto:'muro/usuario.jpg'},
+];
+function drawMuro(){const fd=d=>{try{return new Date(d+'T12:00').toLocaleDateString(lang==='en'?'en-US':'es-PR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};const gn=k=>{const gl=GOALS.find(x=>x.ic===k);return gl?L(...gl.n):k};const igl=h=>h?`<a href="${ig(h)}" target="_blank" rel="noopener">@${esc(h)}</a>`:'';
+  const amb=MURO.filter(m=>m.g==='amb').sort((a,b)=>a.d.localeCompare(b.d));
+  $('muroAmb').innerHTML=amb.length?amb.map((m,i)=>`<div class="mcard">${m.foto?`<img src="${esc(m.foto)}" alt="${esc(m.n)}" loading="lazy">`:`<div class="mini" aria-hidden="true">${esc(m.n.trim()[0]||'★')}</div>`}<small class="meta">${L('Embajador #','Ambassador #')}${i+1}</small><b>${esc(m.n)}</b><div class="meta">${igl(m.ig)}${m.ig?' · ':''}${fd(m.d)}</div>${m.fav?`<div class="meta">${L('Taproom favorito: ','Favorite taproom: ')}${esc(m.fav)}</div>`:''}</div>`).join(''):`<div class="mempty"><b>${L('Todavía nadie ha completado toda la isla.','Nobody has covered the whole island yet.')}</b><p class="meta" style="margin:6px 0 0">${L('¿Serás el primer Embajador de la Cerveza Artesanal Boricua?','Will you be the first Puerto Rican Craft Beer Ambassador?')}</p></div>`;
+  const ot=MURO.filter(m=>m.g!=='amb').sort((a,b)=>b.d.localeCompare(a.d));
+  $('muroOtros').innerHTML=ot.length?ot.map(m=>`<span class="mchip">${m.ig?igl(m.ig):esc(m.n)} · ${esc(gn(m.g))}</span>`).join(''):`<p class="meta" style="margin:0">${L('Aquí saldrán quienes completen una región o una ruta.','Those who complete a region or a route will show up here.')}</p>`}
 const B32='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',BIDS=T.map(r=>r[0]).sort();
 function bkSum(d){let c=0;[...d].forEach((ch,i)=>{c=(c+B32.indexOf(ch)*(i+1))%32});return B32[c]}
 function bkEncode(){let v=0n;BIDS.forEach((id,i)=>{if(got(id))v|=1n<<BigInt(i)});const n=Math.ceil(BIDS.length/5);let s='';for(let i=0;i<n;i++){s=B32[Number(v&31n)]+s;v>>=5n}s+=bkSum(s);return s.slice(0,3)+'-'+s.slice(3)}
