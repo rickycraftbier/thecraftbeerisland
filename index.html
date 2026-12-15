@@ -130,7 +130,7 @@ a{color:inherit}
       </svg>
       <div class="zoom" id="zoom" role="group"></div>
       <div class="legend"><span><i></i>Taproom</span><span><i class="n"></i><span data-i="lgNew">Abrió hace poco</span></span><span data-i="lgNum">El número coincide con la lista</span></div>
-      <a class="btn gold gmap" href="https://www.google.com/maps/d/viewer?mid=1gLOvmh0yLAAZJrtp-0hItGY72MlGpWI" target="_blank" rel="noopener" data-i="gmap">Abrir el mapa en Google Maps</a>
+      <a class="btn gold gmap" id="gmapBtn" href="https://www.google.com/maps/d/viewer?mid=1gLOvmh0yLAAZJrtp-0hItGY72MlGpWI" target="_blank" rel="noopener" data-i="gmap">Abrir el mapa en Google Maps</a>
     </div>
 
 <style>
@@ -288,6 +288,9 @@ a{color:inherit}
 .wal{min-height:40px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 14px "Public Sans";padding:0 14px;cursor:not-allowed}
 .dlg{position:fixed;inset:0;z-index:50;background:rgba(6,25,30,.55);display:grid;place-items:center;padding:16px}
 .dlg[hidden]{display:none}
+.mmbox{width:min(1100px,100%);height:min(86vh,900px);background:var(--bg);border-radius:18px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.mmbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;color:var(--ink)}
+.mmbox iframe{width:100%;height:100%;border:0}
 .dbox{width:min(420px,100%);background:var(--bg);color:var(--ink);border-radius:18px;padding:22px;display:grid;gap:12px}
 .dbox h3{font-size:24px}
 .code{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:700 22px "Public Sans";letter-spacing:.2em;text-transform:uppercase;background:var(--bg);color:var(--ink)}
@@ -342,6 +345,7 @@ a{color:inherit}
 </section>
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="seal" id="seal" hidden role="dialog" aria-modal="true" aria-labelledby="sT2"><div class="sbox"><h3 id="sT2"></h3><p class="meta" id="sSub" style="margin:0"></p><img id="sImg" alt=""><label class="meta" for="sName" id="sNameL"></label><input id="sName" class="search" maxlength="40" autocomplete="name"><div class="sacts"><button class="btn gold" type="button" id="sDl"></button><button class="btn" type="button" id="sX"></button></div><p class="note" id="sMsg" aria-live="polite" style="margin:0"></p></div></div>
+<div class="dlg" id="mmDlg" hidden role="dialog" aria-modal="true" aria-label="Google Maps"><div class="mmbox"><div class="mmbar"><b data-i="gmap">Abrir el mapa en Google Maps</b><button class="btn" type="button" id="mmClose" data-i="mmClose">Cerrar</button></div><iframe id="mmFrame" title="Google My Maps" loading="lazy" allowfullscreen></iframe></div></div>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dT">
   <form class="dbox" id="dForm">
     <h3 id="dT"></h3>
@@ -536,7 +540,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <script>
 {
 const EN={by:'The Craft Beer Island Explorer',nMap:'Map',nAg:'This week',nRt:'Routes',nPp:'Passport',nSc:'The scene',nAb:'About Ricky',nEco:'Ecosystem',ecoH:'The ecosystem',ecoL:'Tap each piece to meet who drives it in Puerto Rico.',follow:'Follow on Instagram',
-h1:'Where to drink craft beer in Puerto Rico',lede:'The interactive explorer of Puerto Rico’s craft beer: tap a pin or a region, plan your route and stamp your passport.',stT:'taprooms',stP:'towns',stE:'events this week',lgNew:'Recently opened',lgNum:'Numbers match the list',gmap:'Open the map in Google Maps',
+h1:'Where to drink craft beer in Puerto Rico',lede:'The interactive explorer of Puerto Rico’s craft beer: tap a pin or a region, plan your route and stamp your passport.',stT:'taprooms',stP:'towns',stE:'events this week',lgNew:'Recently opened',lgNum:'Numbers match the list',mmClose:'Close',gmap:'Open the map in Google Maps',
 qL:'Search by name or town',fFood:'Serves food',fBrew:'Brewed on site',fTodo:'Missing from my passport',fAz:'Sort A–Z',reset:'Clear filters',hours:'Hours change: check each place’s social media before you go. Spot a mistake? Let us know on Instagram.',
 agH:'This week in the scene',agL:'Releases, festivals and live music at taprooms and local beer bars. Puerto Rico time; every event links to its announcement.',agNow:'This week',agNext:'Coming weeks',runH:'Puerto Rico Brewery Running Series · season 4',runL:'Races that finish at a brewery. Dates subject to change.',
 rtH:'Ready-to-go routes',rtL:'Build your own route of 2 to 8 stops in any area, or follow one of the recommended routes. The button opens Google Maps with every stop in order from wherever you are.',plH:'Build your route',plL:'Pick the town you’re in and we’ll line up the closest taprooms, in order. You can also limit the route to one area.',plZ:'Area',plFrom:'📍 Near me: which town are you in?',plGeo:'📍 Use my location',plN:'Stops',rtReady:'Or follow one of the recommended routes',safe:'Before you go: pick a designated driver or take the Tren Urbano. The train route needs no car; you just walk from each station.',
@@ -956,7 +960,9 @@ document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.cl
 $('sT').textContent=tap.length;$('sP').textContent=new Set(tap.map(p=>p.t)).size;
 setLang(lang);
 fromHash();
+(()=>{const b=$('gmapBtn'),d=$('mmDlg'),f=$('mmFrame');if(!b||!d)return;const close=()=>{d.hidden=true};b.addEventListener('click',e=>{e.preventDefault();if(!f.src)f.src='https://www.google.com/maps/d/embed?mid=1gLOvmh0yLAAZJrtp-0hItGY72MlGpWI';d.hidden=false;$('mmClose').focus()});$('mmClose').addEventListener('click',close);d.addEventListener('click',e=>{if(e.target===d)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden)close()})})();
 }
+
 </script>
 </body>
 </html>
