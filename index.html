@@ -105,6 +105,8 @@ a{color:inherit}
 .zoom{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .zoom button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #3d7f8f;background:transparent;color:#fff;font:600 14px "Public Sans";cursor:pointer}
 .zoom button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1d1300}
+.tolink{display:inline-block;margin-top:10px;font-weight:700;color:#F2B134;text-decoration:underline;text-underline-offset:3px}
+.trhead{margin:14px 0 10px}.trhead h4{margin:0 0 6px;font:700 22px/1.15 "Zilla Slab",serif}.trhead p{margin:0}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#cfe2e6;margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--gold);vertical-align:-1px;margin-right:6px}
 .legend i.n{background:var(--red)}
@@ -115,8 +117,8 @@ a{color:inherit}
   <div class="wrap">
     <div class="herohead">
       <div>
-        <h1 data-i="h1">Dónde tomar cerveza artesanal en Puerto Rico</h1>
-        <p class="lede" data-i="lede">El explorador interactivo de la cerveza artesanal de Puerto Rico: toca un pin o una región, traza tu ruta y sella tu pasaporte.</p>
+        <h1 data-i="h1">El mapa de las cervecerías artesanales de Puerto Rico</h1>
+        <p class="lede" data-i="lede">Las microcervecerías de la isla y sus taprooms. Toca un pin o una región, traza tu ruta y sella tu pasaporte.</p>
       </div>
       <div class="stats"><div><b id="sT">24</b><span data-i="stT">taprooms</span></div><div><b id="sP">15</b><span data-i="stP">pueblos</span></div><div><b id="sE">0</b><span data-i="stE">eventos esta semana</span></div></div>
     </div>
@@ -130,6 +132,7 @@ a{color:inherit}
       </svg>
       <div class="zoom" id="zoom" role="group"></div>
       <div class="legend"><span><i></i>Taproom</span><span><i class="n"></i><span data-i="lgNew">Abrió hace poco</span></span><span data-i="lgNum">El número coincide con la lista</span></div>
+      <a class="tolink" href="#eco-tap" data-i="toTR">¿Buscas barras, jardines cerveceros o tiendas? Ve a Dónde tomar cerveza →</a>
       <a class="btn gold gmap" id="gmapBtn" href="https://www.google.com/maps/d/viewer?mid=1gLOvmh0yLAAZJrtp-0hItGY72MlGpWI" target="_blank" rel="noopener" data-i="gmap">Abrir el mapa en Google Maps</a>
     </div>
 
@@ -560,7 +563,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <script>
 {
 const EN={by:'The Craft Beer Island Explorer',nMap:'Map',nAg:'This week',nRt:'Routes',nPp:'Passport',nSc:'The scene',nAb:'About Ricky',nEco:'Ecosystem',ecoH:'The ecosystem',ecoL:'Tap each piece to meet who drives it in Puerto Rico.',follow:'Follow on Instagram',
-h1:'Where to drink craft beer in Puerto Rico',lede:'The interactive explorer of Puerto Rico’s craft beer: tap a pin or a region, plan your route and stamp your passport.',stT:'taprooms',stP:'towns',stE:'events this week',lgNew:'Recently opened',lgNum:'Numbers match the list',mmClose:'Close',mH:'Ambassadors’ Wall',mL:'Those who complete the whole island, a region or a route. To join the wall, download your seal and post it tagging @rickycraftbier.',mH2:'Regions and routes completed',gmap:'Open the map in Google Maps',
+h1:'Map of Puerto Rico’s craft breweries',lede:'The island’s craft breweries and their taprooms. Tap a pin or a region, plan your route and stamp your passport.',toTR:'Looking for bars, beer gardens or shops? Go to Where to drink beer →',stT:'taprooms',stP:'towns',stE:'events this week',lgNew:'Recently opened',lgNum:'Numbers match the list',mmClose:'Close',mH:'Ambassadors’ Wall',mL:'Those who complete the whole island, a region or a route. To join the wall, download your seal and post it tagging @rickycraftbier.',mH2:'Regions and routes completed',gmap:'Open the map in Google Maps',
 qL:'Search by name or town',fFood:'Serves food',fBrew:'Brewed on site',fTodo:'Missing from my passport',fAz:'Sort A–Z',reset:'Clear filters',hours:'Hours change: check each place’s social media before you go. Spot a mistake? Let us know on Instagram.',
 agH:'This week in the scene',agL:'Releases, festivals and live music at taprooms and local beer bars. Puerto Rico time; every event links to its announcement.',agNow:'This week',agNext:'Coming weeks',runH:'Puerto Rico Brewery Running Series · season 4',runL:'Races that finish at a brewery. Dates subject to change.',
 rtH:'Ready-to-go routes',rtL:'Build your own route of 2 to 8 stops in any area, or follow one of the recommended routes. The button opens Google Maps with every stop in order from wherever you are.',plH:'Build your route',plL:'Pick the town you’re in and we’ll line up the closest taprooms, in order. You can also limit the route to one area.',plZ:'Area',plFrom:'📍 Near me: which town are you in?',plGeo:'📍 Use my location',plN:'Stops',rtReady:'Or follow one of the recommended routes',safe:'Before you go: pick a designated driver or take the Tren Urbano. The train route needs no car; you just walk from each station.',
@@ -914,7 +917,7 @@ const trPts=TR.map((r,i)=>{const [x,y]=P(r[3],r[4]);return{i,x,y}});
 trPts.forEach(p=>{p.ox=p.x;p.oy=p.y});for(let it=0;it<80;it++){for(let i=0;i<trPts.length;i++)for(let j=i+1;j<trPts.length;j++){const a=trPts[i],b=trPts[j];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;if(d<14){const m=(14-d)/2/d;a.x-=dx*m;a.y-=dy*m;b.x+=dx*m;b.y+=dy*m}}trPts.forEach(p=>{const dx=p.x-p.ox,dy=p.y-p.oy,d=Math.hypot(dx,dy);if(d>5){p.x=p.ox+dx*5/d;p.y=p.oy+dy*5/d}})}
 let trI=-1;
 const gmP=r=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r[0]+', '+r[1]+', Puerto Rico')+'&query_place_id='+r[6];
-const trHTML=()=>`<div class="trwrap"><div class="trmap"><svg viewBox="20 45 960 310" role="group" aria-label="${esc(L('Mapa de taprooms y tiendas','Map of taprooms and shops'))}"><use href="#prland" style="fill:var(--land);stroke:#7fb3bf;stroke-width:1.2"/><g id="trPins"></g></svg></div><div><label class="meta" for="trSel">${esc(L('Escoge un lugar','Pick a spot'))}</label><select id="trSel" class="search"><option value="">${esc(L('Todos los lugares ('+TR.length+')','All spots ('+TR.length+')'))}</option>${TR.map((r,i)=>[r,i]).sort((a,b)=>a[0][0].localeCompare(b[0][0],'es',{numeric:true})).map(([r,i])=>`<option value="${i}">${esc(r[0])} · ${esc(r[1])}</option>`).join('')}</select><div class="trinfo" id="trInfo" aria-live="polite"></div></div></div>`;
+const trHTML=()=>`<div class="trhead"><h4>${esc(L('Dónde tomar cerveza artesanal en Puerto Rico','Where to drink craft beer in Puerto Rico'))}</h4><p class="meta">${esc(L('Barras, jardines cerveceros y tiendas donde consigues cerveza artesanal boricua en lata, botella o de grifo (draft). Las cervecerías y sus taprooms están en ','Bars, beer gardens and shops where you can get Puerto Rican craft beer in cans, bottles or on draft. Breweries and their taprooms are on '))}<a href="#mapa">${esc(L('el mapa de cervecerías','the brewery map'))}</a>.</p></div><div class="trwrap"><div class="trmap"><svg viewBox="20 45 960 310" role="group" aria-label="${esc(L('Mapa de dónde tomar cerveza artesanal','Map of where to drink craft beer'))}"><use href="#prland" style="fill:var(--land);stroke:#7fb3bf;stroke-width:1.2"/><g id="trPins"></g></svg></div><div><label class="meta" for="trSel">${esc(L('Escoge un lugar','Pick a spot'))}</label><select id="trSel" class="search"><option value="">${esc(L('Todos los lugares ('+TR.length+')','All spots ('+TR.length+')'))}</option>${TR.map((r,i)=>[r,i]).sort((a,b)=>a[0][0].localeCompare(b[0][0],'es',{numeric:true})).map(([r,i])=>`<option value="${i}">${esc(r[0])} · ${esc(r[1])}</option>`).join('')}</select><div class="trinfo" id="trInfo" aria-live="polite"></div></div></div>`;
 function drawTR(){const g=$('trPins');if(!g)return;g.innerHTML=trPts.map(p=>`<g class="trp${p.i===trI?' on':''}" data-tr="${p.i}" tabindex="0" role="button" aria-label="${esc(TR[p.i][0]+', '+TR[p.i][1])}"><circle class="hit" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="20"/><circle class="dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.i===trI?11:7}"/></g>`).join('');const s=$('trSel');if(s)s.value=trI<0?'':String(trI)}
 function trInfo(){const b=$('trInfo');if(!b)return;if(trI<0){b.innerHTML=`<p class="meta" style="margin:0">${esc(L('Toca un punto del mapa o escoge un lugar de la lista.','Tap a pin on the map or pick a spot from the list.'))}</p>`;return}const r=TR[trI];b.innerHTML=`<b>${esc(r[0])}</b><span class="meta">${esc(r[1])} · ${esc(r[2])}</span><div class="tracts"><a class="btn gold" href="${gmP(r)}" target="_blank" rel="noopener">${esc(L('Abrir en Google Maps','Open in Google Maps'))}</a><a class="btn" href="${ig(r[5])}" target="_blank" rel="noopener">${IGI}@${esc(r[5])}</a></div>`}
 const trPick=i=>{trI=i;drawTR();trInfo()};
