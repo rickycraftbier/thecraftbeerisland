@@ -297,6 +297,7 @@ a{color:inherit}
 .cert.on.gold{background:var(--gold);color:#1d1300}
 .cert.on.red{background:#b8323f}
 .cert small{font-size:13px;font-weight:600;opacity:.85}
+.cert{position:relative}.cert .cseal{position:absolute;top:12px;right:12px;width:76px;height:76px;filter:grayscale(1);opacity:.35;transition:.3s}.cert.on .cseal{filter:none;opacity:1;transform:rotate(-6deg)}.cert b,.cert small{padding-right:84px}
 .cert b{font:700 22px/1.1 "Zilla Slab",serif}
 .dots{display:flex;flex-wrap:wrap;gap:5px}
 .dots i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;opacity:.45}
@@ -757,7 +758,7 @@ function renderPassport(){
   const done=REG.filter(g=>tap.filter(p=>p.g===g).every(p=>got(p.id))).map(rn);
   $('badge').textContent=n===tot?L('¡Embajador de la Cerveza Artesanal Boricua! Recorriste toda la isla.','Puerto Rican Craft Beer Ambassador! You’ve covered the whole island.'):n===0?L('Tu primer sello te espera.','Your first stamp is waiting.'):done.length?L('Región completa: '+done.join(', ')+'. Te faltan '+left+'.','Region complete: '+done.join(', ')+'. '+left+' to go.'):L('Vas bien. Te faltan '+left+' taprooms.','Nice going. '+left+' taprooms to go.');
   $('regions').innerHTML=REG.map(g=>{const ps=tap.filter(p=>p.g===g);return`<div class="region"><h3>${esc(rn(g))} · ${ps.filter(p=>got(p.id)).length} ${L('de','of')} ${ps.length}</h3><div class="stampgrid">${ps.map(p=>`<button class="st${got(p.id)?' v':seen.has(p.id)?' s':''}" data-stamp="${p.id}" aria-pressed="${got(p.id)}"><i>${got(p.id)?'✓':p.k}</i>${esc(p.n)}</button>`).join('')}</div></div>`}).join('');
-  $('certs').innerHTML=GOALS.map((gl,gi)=>{const ids=gl.ids(),have=ids.filter(got).length,on=have===ids.length;return`<div class="cert${on?' on '+gl.c:''}"><small>${on?L('Desbloqueado','Unlocked'):L('Te faltan ','')+(ids.length-have)+L('',' to go')}</small><b>${esc(L(...gl.n))}</b><div class="dots">${ids.map(i=>`<i class="${got(i)?'f':''}"></i>`).join('')}</div><span class="perk">${have} ${L('de','of')} ${ids.length} ${QR?L('sellos verificados','verified stamps'):L('sellos','stamps')}</span>${on?`<button class="dl" type="button" data-seal="${gi}">${L('Descargar para Instagram','Download for Instagram')}</button>${APPLE?`<a class="dl wal" href="wallet/${gl.ic}.pkpass">${L('Añadir a Apple Wallet','Add to Apple Wallet')}</a>`:''}`:''}</div>`}).join('');
+  $('certs').innerHTML=GOALS.map((gl,gi)=>{const ids=gl.ids(),have=ids.filter(got).length,on=have===ids.length;return`<div class="cert${on?' on '+gl.c:''}"><img class="cseal" src="seals/${gl.ic}.webp" alt="" loading="lazy" width="76" height="76"><small>${on?L('Desbloqueado','Unlocked'):L('Te faltan ','')+(ids.length-have)+L('',' to go')}</small><b>${esc(L(...gl.n))}</b><div class="dots">${ids.map(i=>`<i class="${got(i)?'f':''}"></i>`).join('')}</div><span class="perk">${have} ${L('de','of')} ${ids.length} ${QR?L('sellos verificados','verified stamps'):L('sellos','stamps')}</span>${on?`<button class="dl" type="button" data-seal="${gi}">${L('Descargar para Instagram','Download for Instagram')}</button>${APPLE?`<a class="dl wal" href="wallet/${gl.ic}.pkpass">${L('Añadir a Apple Wallet','Add to Apple Wallet')}</a>`:''}`:''}</div>`}).join('');
   drawMuro();
 }
 $('regions').addEventListener('click',e=>{const s=e.target.closest('[data-stamp]');if(s)toggleStamp(s.dataset.stamp)});
@@ -799,28 +800,9 @@ function drawCard(cv,o){
   x.textAlign='center';x.textBaseline='alphabetic';
   x.fillStyle='#fff';x.font=`700 44px ${ZS}`;x.fillText('La Isla de la Cerveza Artesanal',W/2,150);
   x.fillStyle=SOFT;x.font=`600 28px ${PS}`;x.fillText(o.L('Pasaporte cervecero','Beer passport')+' · The Craft Beer Island Explorer',W/2,196);
-  // sello
-  const cx=W/2,cy=520,R=230;
-  x.save();x.translate(cx,cy);x.rotate(-0.08);
-  x.beginPath();x.arc(0,0,R,0,7);x.fillStyle=amb?GOLD:'#fff';x.fill();
-  x.lineWidth=10;x.strokeStyle=amb?'#fff':(o.kind==='route'?RED:GOLD);x.stroke();
-  x.beginPath();x.arc(0,0,R-34,0,7);x.lineWidth=3;x.setLineDash([12,9]);x.strokeStyle=amb?PET:RED;x.stroke();x.setLineDash([]);
-  // texto en arco
-  const arc=(t,r,top)=>{x.save();x.font=`800 30px ${PS}`;x.fillStyle=amb?PET:RED;const chars=[...t.toUpperCase()],sp=0.075*(300/r);let a=-(chars.length-1)*sp/2;
-    chars.forEach(c=>{x.save();x.rotate(top?a:-a);x.translate(0,top?-r:r);if(!top)x.rotate(0);x.fillText(c,0,top?0:20);x.restore();a+=sp});x.restore()};
-  arc(o.L('Sello cervecero','Beer stamp'),R-70,true);
-  arc('@rickycraftbier',R-70,false);
-  // jarra + icono de la meta
-  x.save();x.translate(o.icon?-62:0,-40);x.scale(3.4,3.4);x.translate(-16,-16);
-  x.fillStyle=amb?PET:GOLD;x.beginPath();x.roundRect?x.roundRect(10,12,10,14,2):x.rect(10,12,10,14);x.fill();
-  x.strokeStyle=amb?PET:GOLD;x.lineWidth=2;x.beginPath();x.moveTo(20,15);x.lineTo(22,15);x.arcTo(24,15,24,17,2);x.lineTo(24,20);x.arcTo(24,22,22,22,2);x.lineTo(20,22);x.stroke();
-  x.fillStyle=amb?'#fff':PET;[[12,10,3],[16,9,3.5],[19.5,10.5,2.5]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});
-  x.restore();
-  if(o.icon){x.save();x.translate(62,-40);x.scale(2.3,2.3);x.translate(-24,-24);sealIcon(x,o.icon,PET,amb?'#fff':(o.kind==='route'?RED:'#fff'),amb?'#fff':GOLD);x.restore()}
-  // nombre corto dentro del sello
-  x.fillStyle=PET;let fs=58;const sh=(o.short||'').toUpperCase();x.font=`700 ${fs}px ${ZS}`;while(x.measureText(sh).width>R*1.05&&fs>30){fs-=2;x.font=`700 ${fs}px ${ZS}`}
-  x.fillText(sh,0,74);
-  x.restore();
+  // sello (imagen ilustrada)
+  const cx=W/2,cy=520,R=250,si=SEALIMG[o.icon];
+  if(si&&si.complete&&si.naturalWidth){x.save();x.translate(cx,cy);x.rotate(-0.06);x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=24;x.shadowOffsetY=8;x.drawImage(si,-R,-R,2*R,2*R);x.restore()}
   // texto principal
   x.fillStyle=SOFT;x.font=`600 32px ${PS}`;x.fillText(o.L('Certifica que','This certifies that'),W/2,860);
   x.fillStyle='#fff';let n=o.name||o.L('Tu nombre','Your name');fs=84;x.font=`700 ${fs}px ${ZS}`;while(x.measureText(n).width>W-200&&fs>40){fs-=4;x.font=`700 ${fs}px ${ZS}`}x.fillText(n,W/2,950);
@@ -832,10 +814,10 @@ function drawCard(cv,o){
   x.fillStyle=GOLD;x.font=`800 34px ${PS}`;x.fillText('@rickycraftbier',W/2,1250);
   x.fillStyle=SOFT;x.font=`500 24px ${PS}`;x.fillText(o.date,W/2,1288);
 }
-let sealG=null,cvs=null;
+let sealG=null,cvs=null;const SEALIMG={};GOALS.forEach(g=>{const im=new Image();im.src='seals/'+g.ic+'.webp';SEALIMG[g.ic]=im});
 function cardOpts(gl){const ids=gl.ids(),d=new Intl.DateTimeFormat(L('es-PR','en-US'),{day:'numeric',month:'long',year:'numeric'}).format(new Date());
   return{L,kind:gl.amb?'amb':gl.route?'route':'region',icon:gl.ic,name:($('sName').value||'').trim(),short:L(...gl.s),goal:L(...gl.n),sub:gl.amb?L('completó toda la isla y es','completed the whole island and is a'):gl.route?L('completó la ruta','completed the route'):L('completó la meta','completed the goal'),detail:L(ids.length+' de '+ids.length+' taprooms sellados',ids.length+' of '+ids.length+' taprooms stamped'),date:d+' · La Isla de la Cerveza Artesanal'}}
-function drawSeal(){if(!sealG)return;cvs=cvs||document.createElement('canvas');drawCard(cvs,cardOpts(sealG));$('sImg').src=cvs.toDataURL('image/png')}
+function drawSeal(){if(!sealG)return;const si=SEALIMG[sealG.ic];if(si&&!si.complete){si.onload=drawSeal;return}cvs=cvs||document.createElement('canvas');drawCard(cvs,cardOpts(sealG));$('sImg').src=cvs.toDataURL('image/png')}
 function openSeal(gl){sealG=gl;lastFocus=document.activeElement;
   $('sT2').textContent=gl.amb?L('¡Eres Embajador!','You’re an Ambassador!'):L('¡Nuevo sello!','New seal!');
   $('sSub').textContent=L('Completaste ','You completed ')+L(...gl.n)+(gl.amb?L('. Recorriste toda la isla.','. You covered the whole island.'):'. +50 '+L('puntos','points'));
