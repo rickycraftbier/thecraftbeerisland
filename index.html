@@ -742,7 +742,7 @@ $('dSelf').addEventListener('click',()=>{const id=dId;if(ver.has(id)){ver.delete
 $('list').addEventListener('click',e=>{const s=e.target.closest('[data-stamp]');if(s)return toggleStamp(s.dataset.stamp);const n=e.target.closest('[data-pick]');if(n){pick(n.dataset.pick,false);$('map').scrollIntoView({block:'nearest',behavior:'smooth'})}});
 const APPLE=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
 // Google Wallet: activar (GW_ON=true) cuando Google apruebe el acceso de publicación; ?gw=1 lo muestra para pruebas
-const GW_ON=false,GW=!APPLE&&(GW_ON||/[?&]gw=1/.test(location.search));
+const GW_ON=true,GW=!APPLE&&(GW_ON||/[?&]gw=1/.test(location.search));
 const GOALS=[...REG.map(g=>({n:[(g==='Norte/Metro'?'Explorador Norte / Metro':'Explorador '+(g==='Oeste'?'del Oeste':g==='Sur'?'del Sur':g==='Este'?'del Este':'Central')),(RN[g]+' Explorer')],s:[g==='Norte/Metro'?'Norte / Metro':g,RN[g]],ic:{'Oeste':'oeste','Sur':'sur','Central':'central','Norte/Metro':'norte','Este':'este'}[g],c:'',ids:()=>tap.filter(p=>p.g===g).map(p=>p.id)})),...ROUTES.map((r,i)=>({n:r.n,s:r.s||[['Tren Urbano','Atardecer','Montaña'][i],['Tren Urbano','Sunset','Mountains'][i]],ic:r.ic||['tren','atardecer','montana'][i],c:'red',route:1,season:r.season?r:null,ids:()=>r.ids})),{n:['Embajador de la Cerveza Artesanal Boricua','Puerto Rican Craft Beer Ambassador'],s:['Embajador','Ambassador'],ic:'amb',c:'gold',amb:1,ids:()=>tap.map(p=>p.id)}];
 const doneGoals=()=>GOALS.filter(gl=>gl.ids().every(got));
 const points=()=>tap.filter(p=>got(p.id)).length*10+doneGoals().length*50;
